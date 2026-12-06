@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Misi Pradita Dirgantara</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: pelatih penerbangan yang tegas tapi menyemangati — fokus pada misi hari ini.
+   IDEA: buku log penerbangan & checklist pra-terbang seorang kadet.
+   PICTURE: jalur terbang 56 titik dengan pesawat di posisi hari ini; ruang ujian CBT sebagai alat kerja.
+   COLOUR & TYPE: kobalt seragam sekolah, langit putih, oranye sinyal landasan; Barlow Condensed + Barlow.
+   LAYOUT: pita kobalt penuh di atas dengan navigasi, lalu satu tampilan per menu (hash). */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fc,#0b1230);--card:light-dark(#fff,#131c42);--ink:light-dark(#121a3a,#e9edfb);--mut:light-dark(#5a6488,#9aa5cc);--line:light-dark(#dde3f3,#26305e);--co:#1d3fb8;--co2:light-dark(#e7ecff,#1b2758);--acc:#ff5a36;--ok:#12a06a;--rg:#f0a000}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,4vw,40px)}h3{font-size:22px}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.mut{color:var(--mut)}.small{font-size:14px}
+button,select,input{font:inherit;font-size:16px}
+.btn{min-height:44px;padding:10px 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-weight:600}
+.btn.pri{background:var(--co);border-color:var(--co);color:#fff}.btn.acc{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input[type=date],select{min-height:44px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.fig{position:relative;min-height:220px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--co);color:#fff;padding:18px max(5vw,16px) 0}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px}
+.brand h1{font-size:clamp(30px,4.5vw,46px)}.brand p{margin:4px 0 14px;opacity:.85;font-size:15px}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav a{flex:none;color:#fff;text-decoration:none;font-weight:600;padding:12px 16px;border-radius:10px 10px 0 0;opacity:.85}
+nav a[aria-current=page]{background:var(--bg);color:var(--ink);opacity:1}
+@media(max-width:600px){nav a{padding:12px 10px;font-size:15px}}
+</style>
+<header class="top"><div class="wrap">
+  <div class="brand"><h1>Misi Pradita Dirgantara</h1><p>Materi, tryout CBT, dan target belajar harian menuju Tes Akademik</p></div>
+  <nav id="nav"><a href="#beranda">Beranda</a><a href="#target">Target harian</a><a href="#materi">Materi</a><a href="#tryout">Tryout</a></nav>
+</div></header>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px}
+.misi h2{margin:4px 0 14px}.tag{display:inline-block;font-weight:700;font-size:14px;color:var(--co);background:var(--co2);padding:4px 10px;border-radius:99px}
+.tasks{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.tasks label{display:flex;gap:12px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:12px;cursor:pointer}
+.tasks input{width:22px;height:22px;margin-top:2px;flex:none;accent-color:var(--co)}
+.tasks b{display:block;font-size:14px;color:var(--mut);font-weight:600}
+.tasks .done{opacity:.55;text-decoration:line-through}
+.goal{margin-top:14px;padding:12px 14px;border-left:4px solid var(--acc);background:var(--co2);border-radius:0 10px 10px 0}
+.flight .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.big{font-family:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;font-weight:700;font-size:clamp(40px,7vw,64px);line-height:1;color:var(--co)}
+:root[data-theme=dark] .big{color:#8ea6ff}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .big{color:#8ea6ff}}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.fmt b{font-family:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;font-size:24px;display:block}
+.bars{display:grid;gap:8px}.bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.5em;gap:8px;align-items:center;font-size:14px}
+.bar i{display:block;height:12px;border-radius:6px;background:var(--co)}.bar span{text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:760px){.hero,.grid3{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main id="v-beranda" class="band"><div class="wrap">
+  <div class="hero">
+    <section class="card misi">
+      <span class="tag" id="dayTag">Hari ke-1 dari 56</span>
+      <h2 id="dayTitle">Misi hari ini</h2>
+      <ul class="tasks" id="todayTasks"></ul>
+      <div class="goal"><b>Target capaian:</b> <span id="todayGoal"></span></div>
+      <p class="small mut" id="todayLink"></p>
+    </section>
+    <section class="card flight">
+      <div class="row"><div><div class="small mut">Menuju Tes Akademik I</div><div class="big" id="countdown">—</div></div>
+        <label class="small">Tanggal tes<br><input type="date" id="testDate"></label></div>
+      <div class="fig" id="pathFig" aria-label="Jalur belajar 8 minggu"><svg id="pathSvg"></svg></div>
+      <p class="small mut" id="progressTxt"></p>
+      <div class="goal"><b>Target minggu ini:</b> <span id="weekGoal"></span></div>
+      <p class="small mut">Isi tanggal Tes Akademik I begitu panitia mengumumkannya, lalu tekan "Hitung mundur dari tanggal tes" di menu Target harian.</p>
+    </section>
+  </div>
+  <h2 style="margin:32px 0 14px">Format tes akademik</h2>
+  <div class="grid3">
+    <div class="card fmt"><b>Matematika</b>40 soal pilihan ganda · 90 menit<br><span class="small mut">Bilangan, aljabar, geometri, statistika & peluang. 30–40% soal berbahasa Inggris.</span></div>
+    <div class="card fmt"><b>IPA</b>40 soal pilihan ganda · 90 menit<br><span class="small mut">Fisika, biologi, kimia (silabus baru: stoikiometri, ikatan kimia, forensik). 30–40% berbahasa Inggris.</span></div>
+    <div class="card fmt"><b>Bahasa Inggris</b>40 soal · 90 menit<br><span class="small mut">30 reading + 10 listening pakai headset. Tahap 2 menambah writing & speaking.</span></div>
+  </div>
+  <p class="small mut">Tanpa kalkulator. Ujian berbasis komputer dengan tanda "Yakin/Ragu". Sumber: panduan & kisi-kisi resmi Tes Akademik SMA Pradita Dirgantara dan lampiran silabus IPA terbaru. Jadwal resmi tahun ini belum kami temukan, jadi cek pengumuman panitia.</p>
+  <div class="grid3" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+    <section class="card"><h3>Rutinitas tetap setiap hari</h3><ul id="rutin"></ul></section>
+    <section class="card"><h3>Riwayat tryout</h3><div class="bars" id="hist" style="margin-top:12px"></div><p class="small mut">Target kami: ≥ 75% di minggu 6, ≥ 85% menjelang hari H. Ini patokan latihan, bukan passing grade resmi.</p></section>
+  </div>
+</div></main>
+
+<style>
+.ctrl{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:16px 0}
+.week{margin-top:14px}.week>summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center}
+.week>summary::-webkit-details-marker{display:none}
+.wk h3{font-size:21px}.wk p{margin:2px 0 0}.meter{width:120px;height:10px;background:var(--co2);border-radius:6px;overflow:hidden}.meter i{display:block;height:100%;background:var(--ok)}
+.days{margin-top:14px;overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 8px;border-top:1px solid var(--line)}th{font-size:14px;color:var(--mut)}
+td.d{white-space:nowrap;font-weight:700}tr.today td{background:var(--co2)}tr.to td.d{color:var(--acc)}
+td label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}td input{width:20px;height:20px;flex:none;accent-color:var(--co)}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-size:13px}.stack td:empty{display:none}}
+</style>
+<main id="v-target" class="band hide"><div class="wrap">
+  <h2>Target belajar harian — program 8 minggu</h2>
+  <p class="mut">Sekitar 3 jam per hari: Matematika 60 menit, IPA 60 menit, Bahasa Inggris 40 menit, rutinitas 30 menit. Hari ke-7 setiap minggu dipakai untuk tryout atau evaluasi. Centang yang sudah selesai; centang tersimpan di browser ini.</p>
+  <div class="ctrl">
+    <label class="small">Tanggal mulai program<br><input type="date" id="startDate"></label>
+    <button class="btn" id="fitBtn" type="button">Hitung mundur dari tanggal tes</button>
+    <span class="small mut" id="fitMsg"></span>
+  </div>
+  <div id="weeks"></div>
+</div></main>
+
+<style>
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.tabs button[aria-selected=true]{background:var(--co);border-color:var(--co);color:#fff}
+.topic{margin-top:10px}.topic>summary{cursor:pointer;font-weight:700;font-size:18px;padding:4px 0;min-height:44px;display:flex;align-items:center}
+.kv{display:grid;gap:12px;margin-top:8px}.kv h4{margin:0 0 4px;font-size:14px;color:var(--mut);font-weight:600}
+.kv ul{margin:0;padding-left:20px}.rumus{font-family:ui-monospace,Menlo,monospace;font-size:15px;background:var(--co2);padding:10px 12px;border-radius:10px;overflow-x:auto}
+.rumus div{white-space:pre-wrap}.trap{border-left:4px solid var(--acc);padding:6px 12px}
+#q{min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:min(360px,100%)}
+</style>
+<main id="v-materi" class="band hide"><div class="wrap">
+  <h2>Ringkasan materi per bidang</h2>
+  <p class="mut">Disusun dari kisi-kisi resmi (Matematika & Bahasa Inggris) dan lampiran silabus IPA terbaru. Setiap topik berisi konsep kunci, rumus, jebakan soal, dan istilah bahasa Inggris yang sering muncul.</p>
+  <div class="tabs" id="mTabs" role="tablist"></div>
+  <input id="q" type="search" placeholder="Cari topik, mis. pythagoras, kalor, mol">
+  <p class="small mut" id="mSrc"></p>
+  <div id="mList"></div>
+</div></main>
+
+<style>
+.pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.pick .card h3{font-size:26px}.pick .card p{margin:6px 0 14px}
+.opts{display:flex;flex-wrap:wrap;gap:16px;margin:16px 0}.opts label{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}
+.opts input{width:20px;height:20px;accent-color:var(--co)}
+.cbt{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px}
+.cbar{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:14px}
+.timer{font-family:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;font-weight:700;font-size:32px;font-variant-numeric:tabular-nums;color:var(--co)}.timer.low{color:var(--acc)}
+.passage{background:var(--co2);border-radius:12px;padding:14px 16px;margin-bottom:14px;max-height:340px;overflow:auto;font-size:15.5px}.passage .center{text-align:center}
+.qtxt{font-size:17px;margin:4px 0 14px}.qtopic{font-size:14px;color:var(--mut)}
+.choice{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;padding:12px 14px;margin-bottom:8px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);cursor:pointer;min-height:48px}
+.choice b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--line);font-size:14px}
+.choice.sel{border-color:var(--co)}.choice.sel b{background:var(--co);border-color:var(--co);color:#fff}
+.choice.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--card))}.choice.wrong{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--card))}
+.sure{display:flex;gap:16px;flex-wrap:wrap;margin:10px 0}.sure label{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}
+.sure input{width:20px;height:20px}
+.navq{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.navq button{min-height:44px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;cursor:pointer}
+.navq .ans{background:var(--co);border-color:var(--co);color:#fff}.navq .rag{background:var(--rg);border-color:var(--rg);color:#1a1200}.navq .cur{outline:3px solid var(--acc);outline-offset:1px}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:13px;color:var(--mut);margin:10px 0}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.expl{margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--co2);font-size:15.5px}
+.listen{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.dlg{position:fixed;inset:0;background:rgb(5 10 30/.55);display:grid;place-items:center;padding:16px;z-index:9}
+.dlg .card{max-width:440px}
+.score{display:flex;flex-wrap:wrap;gap:24px;align-items:center}.score .big{font-size:clamp(56px,10vw,88px)}
+.review{margin-top:18px}.ritem{border-top:1px solid var(--line);padding:14px 0}.ritem .mark{font-weight:700}
+@media(max-width:860px){.cbt,.pick{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main id="v-tryout" class="band hide"><div class="wrap">
+  <section id="tPick">
+    <h2>Tryout berbasis web</h2>
+    <p class="mut">Soal orisinal yang disusun mengikuti kisi-kisi resmi, bukan salinan soal tes asli. Mode tryout meniru tes sungguhan: 90 menit, tanda Yakin/Ragu, dan pembahasan baru muncul setelah dikumpulkan. Siapkan kertas buram dan jangan pakai kalkulator.</p>
+    <div class="opts">
+      <label><input type="radio" name="mode" value="to" checked> Mode tryout (90 menit)</label>
+      <label><input type="radio" name="mode" value="lat"> Mode latihan (tanpa waktu, pembahasan langsung)</label>
+      <label><input type="checkbox" id="acak"> Acak 20 soal saja</label>
+    </div>
+    <div class="pick" id="pickCards"></div>
+  </section>
+  <section id="tRun" class="hide"></section>
+  <section id="tRes" class="hide"></section>
+</div></main>
+
+<div class="dlg hide" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT"><div class="card"><h3 id="dlgT">Kumpulkan jawaban?</h3><p id="dlgP"></p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="dlgNo" type="button">Kembali</button><button class="btn pri" id="dlgYes" type="button">Kumpulkan</button></div></div></div>
+
+<footer class="band small mut"><div class="wrap">Website latihan mandiri. Materi dan soal disusun ulang dari kisi-kisi resmi Tes Akademik I & II SMA Pradita Dirgantara serta lampiran silabus IPA terbaru. Soal tryout adalah soal latihan buatan sendiri. Selalu cek pengumuman resmi panitia SPMB untuk jadwal dan ketentuan terbaru.</div></footer>
+
+<script>
+/* Bank soal tryout orisinal — disusun mengikuti kisi-kisi Tes Akademik SMA Pradita Dirgantara
+   (Matematika & B. Inggris: kisi-kisi resmi; IPA: lampiran silabus terbaru).
+   Format: t = topik, q = soal, o = 5 pilihan, a = indeks jawaban benar, p = pembahasan, en = soal berbahasa Inggris */
+window.SOAL = {};
+
+window.SOAL.mtk = [
+  {t:"Bilangan bulat", q:"Hasil dari 18 − 6 × (−3) + 24 : (−4) adalah …", o:["−30","6","24","30","42"], a:3,
+   p:"Kerjakan kali/bagi dulu: 6 × (−3) = −18 dan 24 : (−4) = −6. Jadi 18 − (−18) + (−6) = 18 + 18 − 6 = 30."},
+  {t:"Bilangan bulat", en:true, q:"In a test, a correct answer scores +4, a wrong answer −1, and a blank answer 0. Out of 40 questions, Rina answered 34 and got 26 correct. What is her score?", o:["88","92","96","100","104"], a:2,
+   p:"Benar 26 × 4 = 104. Salah = 34 − 26 = 8 → 8 × (−1) = −8. Kosong 6 × 0 = 0. Skor = 104 − 8 = 96."},
+  {t:"Perbandingan", q:"Perbandingan uang Andi dan Budi adalah 3 : 5. Jika selisih uang mereka Rp60.000, jumlah uang mereka adalah …", o:["Rp180.000","Rp200.000","Rp240.000","Rp270.000","Rp300.000"], a:2,
+   p:"Selisih = 5 − 3 = 2 bagian = Rp60.000, jadi 1 bagian = Rp30.000. Jumlah = 8 bagian = Rp240.000."},
+  {t:"Perbandingan", q:"Suatu pekerjaan direncanakan selesai dalam 15 hari oleh 12 pekerja. Setelah bekerja 5 hari, pekerjaan terhenti 2 hari. Agar selesai tepat waktu, banyak pekerja tambahan yang diperlukan adalah …", o:["2 orang","3 orang","4 orang","5 orang","6 orang"], a:1,
+   p:"Total kerja = 12 × 15 = 180 orang-hari. Sudah dikerjakan 12 × 5 = 60, sisa 120. Sisa waktu = 15 − 5 − 2 = 8 hari. Butuh 120 : 8 = 15 pekerja → tambahan 15 − 12 = 3 orang. (Perbandingan berbalik nilai)"},
+  {t:"Perbandingan", en:true, q:"A map has a scale of 1 : 250,000. The distance between two cities on the map is 6 cm. What is the actual distance?", o:["1.5 km","6 km","15 km","25 km","150 km"], a:2,
+   p:"6 × 250.000 = 1.500.000 cm = 15.000 m = 15 km."},
+  {t:"Bilangan berpangkat", q:"Nilai dari (2⁵ × 4³) : 8³ adalah …", o:["2","4","8","16","32"], a:1,
+   p:"Ubah ke basis 2: 4³ = 2⁶, 8³ = 2⁹. Jadi 2⁵ × 2⁶ : 2⁹ = 2⁵⁺⁶⁻⁹ = 2² = 4."},
+  {t:"Bentuk akar", q:"Hasil dari √75 + √48 − √27 adalah …", o:["2√3","4√3","6√3","8√3","12√3"], a:2,
+   p:"√75 = 5√3, √48 = 4√3, √27 = 3√3. Jadi 5√3 + 4√3 − 3√3 = 6√3."},
+  {t:"Bentuk akar", q:"Bentuk rasional dari 6 / (3 − √3) adalah …", o:["3 − √3","3 + √3","2 + √3","6 + 2√3","(3 + √3)/2"], a:1,
+   p:"Kalikan sekawan: 6(3 + √3) / (9 − 3) = 6(3 + √3)/6 = 3 + √3."},
+  {t:"Pola bilangan", en:true, q:"Look at the number pattern 2, 6, 12, 20, 30, … What is the 10th term?", o:["90","100","110","120","132"], a:2,
+   p:"Polanya Un = n(n + 1): 1×2, 2×3, 3×4, … Jadi U10 = 10 × 11 = 110."},
+  {t:"Barisan dan deret", q:"Suku ke-3 suatu barisan aritmetika adalah 11 dan suku ke-8 adalah 31. Suku ke-20 barisan tersebut adalah …", o:["75","79","83","87","91"], a:1,
+   p:"b = (31 − 11) : (8 − 3) = 4. a = 11 − 2×4 = 3. U20 = 3 + 19 × 4 = 79."},
+  {t:"Barisan dan deret", q:"Jumlah 15 suku pertama deret 4 + 7 + 10 + … adalah …", o:["345","360","375","390","405"], a:2,
+   p:"a = 4, b = 3. S15 = 15/2 × (2×4 + 14×3) = 15/2 × 50 = 375."},
+  {t:"Barisan dan deret", q:"Sebuah bakteri membelah diri menjadi 2 setiap 20 menit. Jika mula-mula ada 50 bakteri, banyak bakteri setelah 2 jam adalah …", o:["600","1.600","3.200","6.400","12.800"], a:2,
+   p:"2 jam = 120 menit = 6 kali pembelahan. Banyak bakteri = 50 × 2⁶ = 50 × 64 = 3.200."},
+  {t:"Bentuk aljabar", q:"Bentuk sederhana dari (2x − 3)² − (x + 1)(x − 1) adalah …", o:["3x² − 12x + 8","3x² − 12x + 10","3x² + 12x + 10","5x² − 12x + 10","3x² − 6x + 10"], a:1,
+   p:"(2x − 3)² = 4x² − 12x + 9. (x + 1)(x − 1) = x² − 1. Hasil = 4x² − 12x + 9 − x² + 1 = 3x² − 12x + 10."},
+  {t:"Bentuk aljabar", en:true, q:"Factorize 2x² + 5x − 12.", o:["(2x + 3)(x − 4)","(2x − 3)(x + 4)","(2x + 6)(x − 2)","(2x − 4)(x + 3)","(x + 3)(2x + 4)"], a:1,
+   p:"Cari dua bilangan yang hasil kalinya 2 × (−12) = −24 dan jumlahnya 5: yaitu 8 dan −3. 2x² + 8x − 3x − 12 = 2x(x + 4) − 3(x + 4) = (2x − 3)(x + 4)."},
+  {t:"PLSV & PtLSV", q:"Nilai x yang memenuhi (x + 2)/3 − (x − 1)/4 = 2 adalah …", o:["9","11","13","15","17"], a:2,
+   p:"Kalikan 12: 4(x + 2) − 3(x − 1) = 24 → 4x + 8 − 3x + 3 = 24 → x + 11 = 24 → x = 13."},
+  {t:"PLSV & PtLSV", q:"Penyelesaian dari 3(x − 2) − 5 ≥ 7x + 9 adalah …", o:["x ≥ −5","x ≤ −5","x ≥ 5","x ≤ 5","x ≤ −2"], a:1,
+   p:"3x − 6 − 5 ≥ 7x + 9 → −4x ≥ 20 → x ≤ −5 (tanda dibalik karena dibagi bilangan negatif)."},
+  {t:"Himpunan", en:true, q:"In a class of 40 students, 24 like mathematics, 20 like science, and 7 like neither. How many students like both subjects?", o:["7","9","11","13","15"], a:2,
+   p:"Yang suka minimal satu = 40 − 7 = 33. Irisan = 24 + 20 − 33 = 11."},
+  {t:"Himpunan", q:"A adalah himpunan huruf pembentuk kata \"DIRGANTARA\". Banyak himpunan bagian dari A yang memiliki tepat 3 anggota adalah …", o:["21","35","56","120","128"], a:1,
+   p:"Huruf berbeda: D, I, R, G, A, N, T → n(A) = 7. Himpunan bagian 3 anggota = C(7,3) = (7×6×5)/(3×2×1) = 35 (lihat baris ke-7 segitiga Pascal: 1 7 21 35 …)."},
+  {t:"Relasi & fungsi", q:"Diketahui f(x) = ax + b, f(2) = 7, dan f(−1) = −2. Nilai f(5) adalah …", o:["13","14","16","17","19"], a:2,
+   p:"f(2) − f(−1) = 3a = 9 → a = 3. 2(3) + b = 7 → b = 1. f(5) = 15 + 1 = 16."},
+  {t:"Persamaan garis lurus", en:true, q:"What is the gradient of the line passing through the points (−2, 5) and (4, −7)?", o:["−3","−2","−1/2","1/2","2"], a:1,
+   p:"m = (y₂ − y₁)/(x₂ − x₁) = (−7 − 5)/(4 − (−2)) = −12/6 = −2."},
+  {t:"Persamaan garis lurus", q:"Persamaan garis yang melalui titik (3, −1) dan sejajar garis 2x − y + 5 = 0 adalah …", o:["2x − y − 7 = 0","2x − y + 7 = 0","x + 2y − 1 = 0","2x + y − 5 = 0","x − 2y − 5 = 0"], a:0,
+   p:"Gradien 2x − y + 5 = 0 adalah m = 2 (sejajar → gradien sama). y + 1 = 2(x − 3) → y = 2x − 7 → 2x − y − 7 = 0."},
+  {t:"SPLDV", en:true, q:"The price of 3 notebooks and 2 pens is Rp27,000. The price of 2 notebooks and 3 pens is Rp23,000. What is the price of 1 notebook and 1 pen?", o:["Rp9,000","Rp10,000","Rp11,000","Rp12,000","Rp13,000"], a:1,
+   p:"Jumlahkan kedua persamaan: 5 buku + 5 pena = Rp50.000 → 1 buku + 1 pena = Rp10.000. (Trik cepat tanpa mencari harga masing-masing)"},
+  {t:"SPLDV", q:"Umur ayah sekarang 4 kali umur anaknya. Lima tahun yang lalu, umur ayah 7 kali umur anaknya. Umur ayah sekarang adalah …", o:["36 tahun","40 tahun","44 tahun","45 tahun","48 tahun"], a:1,
+   p:"Misal umur anak = c, ayah = 4c. 4c − 5 = 7(c − 5) → 4c − 5 = 7c − 35 → 3c = 30 → c = 10. Ayah = 40 tahun."},
+  {t:"Garis dan sudut", q:"Dua sudut saling berpelurus, besarnya (3x + 15)° dan (2x − 10)°. Besar sudut yang lebih kecil adalah …", o:["35°","55°","60°","65°","120°"], a:2,
+   p:"Berpelurus → jumlah 180°: 5x + 5 = 180 → x = 35. Sudut-sudutnya 120° dan 60°. Yang lebih kecil 60°."},
+  {t:"Segitiga & segiempat", q:"Perbandingan besar sudut-sudut sebuah segitiga adalah 2 : 3 : 4. Besar sudut terbesarnya adalah …", o:["60°","70°","80°","90°","100°"], a:2,
+   p:"Jumlah perbandingan = 9. Sudut terbesar = 4/9 × 180° = 80°."},
+  {t:"Segitiga & segiempat", en:true, q:"A rhombus has diagonals of 16 cm and 12 cm. What is its perimeter?", o:["28 cm","40 cm","48 cm","56 cm","96 cm"], a:1,
+   p:"Diagonal belah ketupat saling membagi dua tegak lurus: setengahnya 8 dan 6. Sisi = √(8² + 6²) = 10 cm. Keliling = 4 × 10 = 40 cm."},
+  {t:"Teorema Pythagoras", en:true, q:"A 25 m ladder leans against a vertical wall with its foot 7 m from the wall. If the foot of the ladder slides 8 m further away from the wall, how far does the top of the ladder slide down?", o:["2 m","3 m","4 m","5 m","8 m"], a:2,
+   p:"Tinggi awal = √(25² − 7²) = √576 = 24 m. Kaki tangga sekarang 15 m dari dinding, tinggi = √(625 − 225) = 20 m. Turun 24 − 20 = 4 m."},
+  {t:"Teorema Pythagoras", q:"Kelompok bilangan berikut yang BUKAN tripel Pythagoras adalah …", o:["8, 15, 17","9, 40, 41","7, 24, 25","10, 24, 25","12, 35, 37"], a:3,
+   p:"10² + 24² = 100 + 576 = 676 = 26², bukan 25². Tripel yang benar 10, 24, 26."},
+  {t:"Lingkaran", q:"Panjang busur lingkaran dengan sudut pusat 72° dan jari-jari 35 cm adalah … (π = 22/7)", o:["22 cm","44 cm","66 cm","88 cm","154 cm"], a:1,
+   p:"Panjang busur = 72/360 × 2 × 22/7 × 35 = 1/5 × 220 = 44 cm."},
+  {t:"Lingkaran", en:true, q:"A circle has a radius of 14 cm. What is the area of a sector with a central angle of 45°? (π = 22/7)", o:["38.5 cm²","77 cm²","88 cm²","154 cm²","616 cm²"], a:1,
+   p:"Luas lingkaran = 22/7 × 14 × 14 = 616 cm². Juring 45° = 45/360 = 1/8 bagian → 616 : 8 = 77 cm²."},
+  {t:"Lingkaran", q:"Dua lingkaran berjari-jari 10 cm dan 4 cm. Jarak kedua pusatnya 10 cm. Panjang garis singgung persekutuan luarnya adalah …", o:["6 cm","8 cm","10 cm","12 cm","14 cm"], a:1,
+   p:"GSPL = √(d² − (R − r)²) = √(100 − 36) = √64 = 8 cm."},
+  {t:"Bangun ruang sisi datar", q:"Sebuah prisma alasnya segitiga siku-siku dengan sisi 6 cm, 8 cm, dan 10 cm. Tinggi prisma 15 cm. Luas permukaan prisma adalah …", o:["360 cm²","384 cm²","408 cm²","432 cm²","480 cm²"], a:2,
+   p:"Luas alas = ½ × 6 × 8 = 24 → dua alas = 48. Luas sisi tegak = keliling alas × tinggi = 24 × 15 = 360. Total = 408 cm²."},
+  {t:"Bangun ruang sisi datar", en:true, q:"A square pyramid has a base edge of 12 cm and a slant height of 10 cm. What is its volume?", o:["288 cm³","384 cm³","480 cm³","576 cm³","1,152 cm³"], a:1,
+   p:"Tinggi limas = √(10² − 6²) = 8 cm. V = ⅓ × 12 × 12 × 8 = 384 cm³."},
+  {t:"Bangun ruang sisi lengkung", q:"Sebuah kerucut memiliki jari-jari alas 7 cm dan tinggi 24 cm. Luas permukaan kerucut adalah … (π = 22/7)", o:["528 cm²","616 cm²","704 cm²","770 cm²","1.232 cm²"], a:2,
+   p:"Garis pelukis s = √(7² + 24²) = 25 cm. L = πr(r + s) = 22/7 × 7 × 32 = 704 cm². (1.232 adalah volumenya — jebakan)"},
+  {t:"Bangun ruang sisi lengkung", q:"Sebuah bola tepat masuk ke dalam tabung (menyinggung alas, tutup, dan selimut). Perbandingan volume tabung dan volume bola adalah …", o:["1 : 1","2 : 3","3 : 2","4 : 3","3 : 1"], a:2,
+   p:"Tinggi tabung = 2r. V tabung = πr² × 2r = 2πr³. V bola = 4/3 πr³. Perbandingan = 2 : 4/3 = 3 : 2."},
+  {t:"Kesebangunan", q:"Foto berukuran 4 cm × 6 cm (lebar × tinggi) ditempel pada karton. Sisa karton di kiri, kanan, dan atas foto masing-masing 2 cm. Jika foto dan karton sebangun, sisa karton di bawah foto adalah …", o:["2 cm","3 cm","4 cm","5 cm","6 cm"], a:2,
+   p:"Lebar karton = 2 + 4 + 2 = 8 cm. Sebangun: 8/4 = tinggi/6 → tinggi karton 12 cm. Sisa bawah = 12 − 2 − 6 = 4 cm."},
+  {t:"Kesebangunan", q:"Pada segitiga ABC, titik D pada AB dan E pada AC sehingga DE sejajar BC. Jika AD = 4 cm, DB = 6 cm, dan DE = 8 cm, panjang BC adalah …", o:["12 cm","14 cm","16 cm","18 cm","20 cm"], a:4,
+   p:"Segitiga ADE sebangun ABC. AD/AB = DE/BC → 4/10 = 8/BC → BC = 20 cm. (Hati-hati: pembandingnya AB = 10, bukan DB = 6)"},
+  {t:"Ukuran pemusatan data", en:true, q:"The mean of 8 numbers is 15. When one number is removed, the mean of the remaining numbers becomes 14. What number was removed?", o:["14","15","20","22","29"], a:3,
+   p:"Jumlah awal = 8 × 15 = 120. Jumlah sisa = 7 × 14 = 98. Bilangan yang dikeluarkan = 120 − 98 = 22."},
+  {t:"Ukuran pemusatan data", q:"Rata-rata nilai 30 siswa kelas A adalah 72 dan rata-rata kelas B adalah 78. Jika rata-rata gabungan kedua kelas 75,6, banyak siswa kelas B adalah …", o:["30","35","40","45","50"], a:3,
+   p:"30 × 72 + 78n = 75,6(30 + n) → 2.160 + 78n = 2.268 + 75,6n → 2,4n = 108 → n = 45."},
+  {t:"Peluang", en:true, q:"Two fair dice are rolled together. What is the probability that the sum of the numbers is 8?", o:["1/6","5/36","1/9","7/36","1/12"], a:1,
+   p:"Pasangan berjumlah 8: (2,6), (3,5), (4,4), (5,3), (6,2) = 5 dari 36 kemungkinan → 5/36."}
+];
+
+window.SOAL.ipa = [
+  /* FISIKA */
+  {t:"Fisika · Besaran & pengukuran", q:"Kelompok besaran berikut yang semuanya merupakan besaran turunan adalah …", o:["panjang, gaya, waktu","kecepatan, massa jenis, tekanan","massa, volume, suhu","kuat arus, luas, usaha","intensitas cahaya, daya, berat"], a:1,
+   p:"Besaran pokok ada 7: panjang, massa, waktu, suhu, kuat arus, intensitas cahaya, jumlah zat. Kecepatan, massa jenis, dan tekanan semuanya diturunkan dari besaran pokok."},
+  {t:"Fisika · Besaran & pengukuran", en:true, q:"On a micrometer screw gauge, the main scale reads 4.5 mm and the 28th line of the thimble scale is aligned with the reference line (thimble precision 0.01 mm). What is the reading?", o:["4.28 mm","4.53 mm","4.78 mm","5.28 mm","7.30 mm"], a:2,
+   p:"Hasil = skala utama + skala putar = 4,5 + 28 × 0,01 = 4,5 + 0,28 = 4,78 mm."},
+  {t:"Fisika · Zat & kalor", q:"Kalor yang diperlukan untuk mengubah 2 kg es bersuhu −10 °C menjadi air bersuhu 20 °C adalah … (c es = 2.100 J/kg°C, L es = 336.000 J/kg, c air = 4.200 J/kg°C)", o:["714 kJ","798 kJ","840 kJ","882 kJ","924 kJ"], a:3,
+   p:"Q1 (es −10→0 °C) = 2 × 2.100 × 10 = 42.000 J. Q2 (melebur) = 2 × 336.000 = 672.000 J. Q3 (air 0→20 °C) = 2 × 4.200 × 20 = 168.000 J. Total = 882.000 J = 882 kJ."},
+  {t:"Fisika · Zat & kalor", en:true, q:"200 g of water at 80 °C is mixed with 300 g of water at 30 °C. Assuming no heat is lost, what is the final temperature of the mixture?", o:["45 °C","50 °C","55 °C","60 °C","65 °C"], a:1,
+   p:"Asas Black: 200(80 − T) = 300(T − 30) → 16.000 − 200T = 300T − 9.000 → 500T = 25.000 → T = 50 °C."},
+  {t:"Fisika · Energi", q:"Bola bermassa 0,5 kg dijatuhkan bebas dari ketinggian 20 m (g = 10 m/s²). Energi kinetik bola saat berada pada ketinggian 5 m dari tanah adalah …", o:["25 J","50 J","75 J","100 J","125 J"], a:2,
+   p:"Hukum kekekalan energi mekanik: Ek = penurunan Ep = m g Δh = 0,5 × 10 × (20 − 5) = 75 J."},
+  {t:"Fisika · Gerak & gaya", q:"Mobil bergerak dari keadaan diam dengan percepatan tetap 2 m/s² selama 10 s, kemudian bergerak dengan kecepatan tetap selama 5 s. Jarak total yang ditempuh adalah …", o:["100 m","150 m","200 m","250 m","300 m"], a:2,
+   p:"GLBB: s₁ = ½ a t² = ½ × 2 × 100 = 100 m, kecepatan akhir v = 2 × 10 = 20 m/s. GLB: s₂ = 20 × 5 = 100 m. Total 200 m."},
+  {t:"Fisika · Fluida", en:true, q:"A block weighs 50 N in air and 30 N when it is fully submerged in water (ρ water = 1,000 kg/m³, g = 10 m/s²). What is the volume of the block?", o:["200 cm³","500 cm³","2,000 cm³","3,000 cm³","5,000 cm³"], a:2,
+   p:"Gaya apung (Archimedes) = 50 − 30 = 20 N = ρ g V → V = 20 / (1.000 × 10) = 0,002 m³ = 2.000 cm³."},
+  {t:"Fisika · Getaran, gelombang, bunyi", q:"Sepanjang tali 60 cm terbentuk 3 bukit dan 3 lembah gelombang dalam waktu 1,5 s. Cepat rambat gelombang tersebut adalah …", o:["20 cm/s","30 cm/s","40 cm/s","60 cm/s","90 cm/s"], a:2,
+   p:"1 bukit + 1 lembah = 1 gelombang → ada 3 gelombang. λ = 60/3 = 20 cm. f = 3/1,5 = 2 Hz. v = λ f = 40 cm/s."},
+  {t:"Fisika · Getaran, gelombang, bunyi", en:true, q:"A ship sends a sonar pulse to the sea floor and receives the echo 4 seconds later. If the speed of sound in sea water is 1,500 m/s, how deep is the sea?", o:["375 m","750 m","1,500 m","3,000 m","6,000 m"], a:3,
+   p:"Bunyi pantul menempuh jarak pergi-pulang: d = v t / 2 = 1.500 × 4 / 2 = 3.000 m."},
+  {t:"Fisika · Cahaya & optika", q:"Benda diletakkan 30 cm di depan cermin cekung yang memiliki jarak fokus 20 cm. Sifat dan letak bayangannya adalah …", o:["60 cm di depan cermin, nyata, terbalik, diperbesar 2 kali","60 cm di belakang cermin, maya, tegak, diperbesar 2 kali","12 cm di depan cermin, nyata, terbalik, diperkecil","60 cm di depan cermin, nyata, tegak, diperbesar 2 kali","20 cm di depan cermin, nyata, terbalik, sama besar"], a:0,
+   p:"1/s' = 1/f − 1/s = 1/20 − 1/30 = 1/60 → s' = 60 cm (positif → nyata, di depan cermin). M = s'/s = 2. Bayangan nyata selalu terbalik."},
+  {t:"Fisika · Kelistrikan & kemagnetan", q:"Resistor 4 Ω dirangkai seri dengan rangkaian paralel 6 Ω dan 3 Ω, lalu dihubungkan ke baterai 12 V. Kuat arus total yang mengalir adalah …", o:["1 A","1,5 A","2 A","3 A","4 A"], a:2,
+   p:"Paralel: 1/Rp = 1/6 + 1/3 = 1/2 → Rp = 2 Ω. R total = 4 + 2 = 6 Ω. I = V/R = 12/6 = 2 A."},
+  {t:"Fisika · Kelistrikan & kemagnetan", q:"Sebuah trafo ideal memiliki 1.000 lilitan primer dan 200 lilitan sekunder. Jika tegangan primernya 220 V, tegangan sekunder dan jenis trafonya adalah …", o:["44 V, step-down","44 V, step-up","1.100 V, step-up","1.100 V, step-down","22 V, step-down"], a:0,
+   p:"Vs/Vp = Ns/Np → Vs = 220 × 200/1.000 = 44 V. Tegangan diturunkan → trafo step-down (Ns < Np)."},
+  {t:"Fisika · IPBA", en:true, q:"Which statement about a total solar eclipse is correct?", o:["It happens when the Earth is between the Sun and the Moon","It happens during the full moon phase","It happens when the Moon is between the Sun and the Earth, during the new moon phase","It can be seen from every place on Earth at the same time","It happens when the Sun is between the Earth and the Moon"], a:2,
+   p:"Gerhana matahari: Bulan berada di antara Matahari dan Bumi sehingga bayangan Bulan jatuh ke Bumi. Ini hanya terjadi saat fase bulan baru, dan hanya terlihat di wilayah yang terkena umbra."},
+  /* BIOLOGI */
+  {t:"Biologi · Keanekaragaman & klasifikasi", q:"Penulisan nama ilmiah padi yang benar menurut sistem binomial nomenklatur adalah …", o:["<i>oryza sativa</i>","<i>Oryza Sativa</i>","<i>Oryza sativa</i>","ORYZA SATIVA","<i>Oryza-sativa</i>"], a:2,
+   p:"Aturan binomial: dua kata, kata pertama (genus) diawali huruf kapital, kata kedua (epitet spesies) huruf kecil semua, dicetak miring atau digarisbawahi terpisah, tanpa tanda hubung."},
+  {t:"Biologi · Organisasi kehidupan", en:true, q:"Which sequence shows the levels of organization in living things from the smallest to the largest?", o:["tissue → cell → organ → organ system → organism","cell → tissue → organ → organ system → organism","cell → organ → tissue → organism → organ system","organ → tissue → cell → organ system → organism","cell → tissue → organ system → organ → organism"], a:1,
+   p:"Urutan: sel → jaringan → organ → sistem organ → organisme."},
+  {t:"Biologi · Ekologi", q:"Perhatikan rantai makanan: padi → tikus → ular → elang. Jika populasi ular menurun drastis karena diburu, yang paling mungkin terjadi adalah …", o:["populasi tikus menurun dan padi meningkat","populasi tikus meningkat dan hasil panen padi menurun","populasi elang meningkat","populasi tikus dan elang sama-sama meningkat","tidak ada perubahan pada ekosistem"], a:1,
+   p:"Ular adalah pemangsa tikus. Jika ular berkurang, tikus bertambah dan memakan lebih banyak padi. Elang juga kehilangan sumber makanan sehingga cenderung menurun."},
+  {t:"Biologi · Ekologi", en:true, q:"Which pair correctly matches the interaction with its type of symbiosis?", o:["Bee and flower — parasitism","Mistletoe (benalu) and mango tree — commensalism","Orchid on a tree — commensalism","Tapeworm and human — mutualism","Oxpecker bird and buffalo — parasitism"], a:2,
+   p:"Anggrek menempel pada pohon untuk mendapat cahaya tanpa merugikan pohon → komensalisme. Lebah–bunga: mutualisme. Benalu–pohon: parasitisme. Cacing pita–manusia: parasitisme. Burung jalak–kerbau: mutualisme."},
+  {t:"Biologi · Struktur & fungsi tumbuhan", q:"Pada percobaan Ingenhousz, tanaman <i>Hydrilla</i> di dalam corong terbalik yang terkena cahaya matahari menghasilkan gelembung gas. Gas tersebut adalah …", o:["karbon dioksida","nitrogen","oksigen","uap air","hidrogen"], a:2,
+   p:"Fotosintesis: 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂ dengan bantuan cahaya dan klorofil. Gelembung yang terbentuk adalah O₂ (bisa diuji dengan bara api yang menyala kembali)."},
+  {t:"Biologi · Sistem pada manusia & hewan", q:"Enzim pepsin yang dihasilkan lambung berfungsi untuk …", o:["mengubah amilum menjadi maltosa","mengubah protein menjadi pepton","mengemulsikan lemak","mengubah lemak menjadi asam lemak dan gliserol","mengendapkan kasein susu"], a:1,
+   p:"Pepsin memecah protein menjadi pepton (bekerja dalam suasana asam karena HCl). Amilase → amilum; empedu → emulsi lemak; lipase → lemak; renin → kasein."},
+  {t:"Biologi · Sistem pada manusia & hewan", q:"Urutan peredaran darah kecil (pulmonal) yang benar adalah …", o:["bilik kiri → aorta → seluruh tubuh → serambi kanan","bilik kanan → arteri pulmonalis → paru-paru → vena pulmonalis → serambi kiri","serambi kanan → vena pulmonalis → paru-paru → arteri pulmonalis → bilik kiri","bilik kanan → vena pulmonalis → paru-paru → arteri pulmonalis → serambi kiri","bilik kiri → arteri pulmonalis → paru-paru → vena cava → serambi kanan"], a:1,
+   p:"Peredaran kecil: jantung → paru-paru → jantung. Darah kaya CO₂ keluar dari bilik kanan lewat arteri pulmonalis, kembali kaya O₂ lewat vena pulmonalis ke serambi kiri."},
+  {t:"Biologi · Sistem pada manusia & hewan", en:true, q:"What happens when we breathe in (inhale) using diaphragm breathing?", o:["The diaphragm relaxes and the chest volume decreases","The diaphragm contracts and flattens, the chest volume increases, and air pressure in the lungs decreases","The diaphragm contracts, the chest volume decreases, and air pressure increases","The rib muscles relax and air is pushed out","The diaphragm becomes dome-shaped and air enters the lungs"], a:1,
+   p:"Inspirasi pernapasan perut: diafragma berkontraksi (mendatar) → rongga dada membesar → tekanan udara paru-paru turun → udara masuk."},
+  {t:"Biologi · Sistem pada manusia & hewan", q:"Pasangan hewan dan alat pernapasannya yang tepat adalah …", o:["ikan – paru-paru","cacing tanah – trakea","belalang – trakea","katak dewasa – insang","burung – permukaan kulit"], a:2,
+   p:"Serangga (belalang) bernapas dengan sistem trakea melalui spirakel. Ikan: insang; cacing tanah: permukaan kulit; katak dewasa: paru-paru dan kulit; burung: paru-paru dibantu pundi-pundi udara."},
+  {t:"Biologi · Sistem pada manusia & hewan", q:"Proses penyaringan darah di glomerulus ginjal yang menghasilkan urin primer disebut …", o:["reabsorpsi","augmentasi","filtrasi","sekresi","osmosis"], a:2,
+   p:"Filtrasi di glomerulus → urin primer. Reabsorpsi di tubulus proksimal → urin sekunder. Augmentasi di tubulus distal → urin sesungguhnya."},
+  {t:"Biologi · Pewarisan sifat", q:"Kacang ercis biji bulat (BB) disilangkan dengan biji kisut (bb). Keturunan F1 disilangkan sesamanya dan menghasilkan 400 tanaman F2. Banyak tanaman berbiji kisut pada F2 adalah …", o:["0","100","200","300","400"], a:1,
+   p:"F1 = Bb (bulat). F1 × F1 = Bb × Bb → BB : Bb : bb = 1 : 2 : 1, fenotipe bulat : kisut = 3 : 1. Kisut = ¼ × 400 = 100."},
+  {t:"Biologi · Bioteknologi", q:"Pasangan produk bioteknologi konvensional dan mikroorganisme yang berperan berikut yang tepat adalah …", o:["tempe – <i>Lactobacillus bulgaricus</i>","yoghurt – <i>Rhizopus oryzae</i>","tempe – <i>Rhizopus oryzae</i>","tapai – <i>Acetobacter xylinum</i>","nata de coco – <i>Saccharomyces cerevisiae</i>"], a:2,
+   p:"Tempe: <i>Rhizopus</i>. Yoghurt: <i>Lactobacillus bulgaricus</i> & <i>Streptococcus thermophilus</i>. Tapai: <i>Saccharomyces cerevisiae</i>. Nata de coco: <i>Acetobacter xylinum</i>."},
+  {t:"Biologi · Forensik", q:"Tim forensik menguji tetesan darah di tempat kejadian. Darah menggumpal (aglutinasi) saat ditetesi serum anti-A, tetapi tidak menggumpal saat ditetesi serum anti-B. Golongan darah tersebut adalah …", o:["A","B","AB","O","tidak dapat ditentukan"], a:0,
+   p:"Menggumpal dengan anti-A berarti eritrosit memiliki antigen A; tidak menggumpal dengan anti-B berarti tidak ada antigen B → golongan A. (AB menggumpal dengan keduanya, O tidak dengan keduanya.)"},
+  {t:"Biologi · Eksperimen", en:true, q:"A student investigates the effect of light intensity on the growth of bean sprouts. She uses the same type of seeds, the same amount of water, and the same soil, and measures the height of the sprouts every day. What is the dependent variable?", o:["light intensity","type of seeds","amount of water","height of the sprouts","type of soil"], a:3,
+   p:"Variabel bebas = yang sengaja diubah (intensitas cahaya). Variabel terikat = yang diukur sebagai hasil (tinggi kecambah). Variabel kontrol = yang dibuat sama (jenis biji, air, tanah)."},
+  /* KIMIA */
+  {t:"Kimia · Atom, ion, molekul", q:"Ion Na⁺ terbentuk dari atom natrium dengan nomor atom 11 dan nomor massa 23. Ion Na⁺ memiliki …", o:["11 proton, 11 elektron, 12 neutron","11 proton, 10 elektron, 12 neutron","12 proton, 11 elektron, 11 neutron","11 proton, 12 elektron, 12 neutron","10 proton, 10 elektron, 13 neutron"], a:1,
+   p:"Proton = nomor atom = 11. Neutron = 23 − 11 = 12. Na⁺ melepas 1 elektron → elektron = 11 − 1 = 10."},
+  {t:"Kimia · Atom, ion, molekul", en:true, q:"Which of the following is a compound?", o:["oxygen gas (O₂)","brass","air","sea water","water (H₂O)"], a:4,
+   p:"Senyawa = gabungan dua atau lebih unsur berbeda dengan perbandingan tetap (H₂O). O₂ adalah molekul unsur; kuningan (paduan logam), udara, dan air laut adalah campuran."},
+  {t:"Kimia · Asam, basa, garam", q:"Suatu larutan mengubah kertas lakmus biru menjadi merah, sedangkan lakmus merah tetap merah. Nilai pH larutan tersebut yang mungkin adalah …", o:["3","7","8","10","13"], a:0,
+   p:"Lakmus biru → merah menandakan larutan asam, yaitu pH < 7. Satu-satunya pilihan yang asam adalah pH 3."},
+  {t:"Kimia · Asam, basa, garam", en:true, q:"What is the name of the reaction HCl + NaOH → NaCl + H₂O?", o:["combustion","neutralization","fermentation","oxidation of a metal","decomposition"], a:1,
+   p:"Asam + basa → garam + air disebut reaksi penetralan (netralisasi)."},
+  {t:"Kimia · Zat aditif & psikotropika", q:"Pasangan zat aditif dan fungsinya yang tepat adalah …", o:["aspartam – pengawet","natrium benzoat – pemanis buatan","tartrazin – pewarna sintetis","MSG – pengental","sakarin – penyedap rasa"], a:2,
+   p:"Tartrazin = pewarna kuning sintetis. Aspartam & sakarin = pemanis buatan. Natrium benzoat = pengawet. MSG = penyedap rasa."},
+  {t:"Kimia · Zat aditif & psikotropika", q:"Kafein dalam kopi dan teh termasuk zat adiktif golongan stimulan. Artinya, kafein …", o:["menekan kerja sistem saraf pusat sehingga mengantuk","merangsang kerja sistem saraf pusat sehingga lebih terjaga","menyebabkan halusinasi","tidak berpengaruh pada sistem saraf","hanya berpengaruh pada sistem pencernaan"], a:1,
+   p:"Stimulan merangsang/meningkatkan aktivitas sistem saraf pusat (lebih terjaga, jantung berdebar). Depresan justru menekan, halusinogen menimbulkan halusinasi. Konsumsi berlebihan menimbulkan ketergantungan."},
+  {t:"Kimia · Stoikiometri", q:"Jumlah molekul dalam 4,4 gram gas CO₂ adalah … (Ar C = 12, O = 16; L = 6,02 × 10²³)", o:["6,02 × 10²¹","6,02 × 10²²","6,02 × 10²³","1,204 × 10²³","2,65 × 10²⁴"], a:1,
+   p:"Mr CO₂ = 12 + 2×16 = 44. mol = 4,4/44 = 0,1 mol. Jumlah molekul = 0,1 × 6,02 × 10²³ = 6,02 × 10²²."},
+  {t:"Kimia · Stoikiometri", q:"Sebanyak 12 g karbon tepat bereaksi dengan 32 g oksigen menghasilkan 44 g CO₂. Jika 6 g karbon dibakar dengan oksigen berlebih, massa CO₂ yang terbentuk adalah …", o:["11 g","16 g","22 g","33 g","44 g"], a:2,
+   p:"Hukum perbandingan tetap (Proust): C : CO₂ = 12 : 44. Untuk 6 g C → CO₂ = 6/12 × 44 = 22 g."},
+  {t:"Kimia · Reaksi & ikatan kimia", en:true, q:"Balance the equation: C₃H₈ + b O₂ → 3 CO₂ + 4 H₂O. What is the value of b?", o:["3","4","5","7","10"], a:2,
+   p:"Atom O di kanan: 3×2 + 4×1 = 10. Di kiri 2b = 10 → b = 5."},
+  {t:"Kimia · Reaksi & ikatan kimia", q:"Pasangan senyawa berikut yang keduanya berikatan ion adalah …", o:["NaCl dan H₂O","NaCl dan MgO","CO₂ dan KCl","CH₄ dan NH₃","HCl dan CaO"], a:1,
+   p:"Ikatan ion terjadi antara logam dan nonlogam (serah-terima elektron): NaCl (Na–Cl) dan MgO (Mg–O). H₂O, CO₂, CH₄, NH₃, HCl berikatan kovalen (nonlogam–nonlogam)."},
+  {t:"Kimia · Reaksi & ikatan kimia", en:true, q:"Which of the following is a chemical change?", o:["ice melting","sugar dissolving in water","iron rusting","glass breaking","water evaporating"], a:2,
+   p:"Perubahan kimia menghasilkan zat baru. Besi berkarat menjadi oksida besi (Fe₂O₃·xH₂O). Yang lain adalah perubahan fisika (wujud/bentuk berubah, zatnya tetap)."},
+  {t:"Kimia · Campuran & pemisahan", q:"Untuk mengetahui apakah tinta pada surat ancaman berasal dari pulpen milik tersangka, tim forensik memisahkan komponen warna tinta. Metode pemisahan yang tepat adalah …", o:["filtrasi","distilasi","sublimasi","kromatografi","sentrifugasi"], a:3,
+   p:"Kromatografi memisahkan komponen berdasarkan perbedaan kecepatan rambat pada medium (kertas). Pola noda tinta bisa dibandingkan."},
+  {t:"Kimia · Campuran & pemisahan", q:"Perhatikan campuran: (1) larutan gula, (2) susu, (3) air dan pasir, (4) udara bersih. Yang termasuk campuran homogen adalah …", o:["(1) dan (2)","(1) dan (4)","(2) dan (3)","(2) dan (4)","(3) dan (4)"], a:1,
+   p:"Campuran homogen: komponen tidak dapat dibedakan dan tersebar merata (larutan gula, udara bersih). Susu adalah koloid; air + pasir adalah suspensi (heterogen)."}
+];
+
+window.TEKS = {
+  pengumuman: {judul:"Text 1 — Announcement", isi:"<p class='center'><b>ANNOUNCEMENT</b></p><p>To all Grade 9 students,</p><p>The school will hold a <b>Science Fair</b> on Friday, 14 February, in the main hall, from 8 a.m. to 1 p.m. Each class must present at least two projects. Projects must be registered with Mr. Hendra in the Physics Laboratory no later than Tuesday, 11 February.</p><p>The three best projects will <u>represent</u> our school at the regional science competition in March. Do your best!</p><p>The Principal</p>"},
+  undangan: {judul:"Text 2 — Invitation", isi:"<p>Dear Raka,</p><p>We would like to invite you to Nadia's 15th birthday party.</p><p>Day/date: Saturday, 22 March<br>Time: 4 p.m. – 7 p.m.<br>Place: Jl. Melati No. 12, Boyolali<br>Dress code: something blue</p><p>Please confirm your attendance to Nadia by Thursday, 20 March. We hope to see you there!</p><p>Love,<br>Nadia's family</p>"},
+  surat: {judul:"Text 3 — Personal letter", isi:"<p>Boyolali, 3 August</p><p>Dear Kak Lia,</p><p>How are you? I hope you are well in Makassar. I'm writing to tell you about my first week at the boarding school.</p><p>Everything here runs on a strict schedule. We wake up at 4.30, do morning exercise, and have breakfast together at 6.15. Classes start at 7 and most lessons are taught in English. At first <u>it</u> was really hard for me, but my roommate, Ayu from Medan, always helps me with new words.</p><p>The thing I miss most is Mom's fish soup. The food here is good, but nothing beats home cooking! Please tell Mom I'm doing fine.</p><p>Write back soon,<br>Tari</p>"},
+  recount: {judul:"Text 4 — Recount", isi:"<p>Last semester, my class visited the Dirgantara Mandala Museum in Yogyakarta. We left school at 6 a.m. by bus and arrived at the museum about two hours later.</p><p>First, a guide explained the history of the Indonesian Air Force. Then, we walked through a huge hangar full of real aircraft. I was amazed to see how large a transport plane is when you stand right under its wing. After that, we tried a flight simulator. My plane crashed twice before I finally managed to land it!</p><p>We had lunch under the trees near the parking area and left at 2 p.m. On the way home, I kept thinking about the simulator. That trip made me even more <u>determined</u> to study aerospace engineering one day.</p>"},
+  naratif: {judul:"Text 5 — Narrative", isi:"<p>High on a cliff lived a young eagle named Rajawa. All his brothers had learned to fly, but Rajawa was too afraid. Every time he looked down at the sea, his legs shook.</p><p>One afternoon, a storm hit the cliff. A strong wind broke the nest, and Rajawa fell. He screamed and flapped his wings wildly. Suddenly, he remembered what his mother always said: \"Don't fight the wind. Spread your wings and let it carry you.\"</p><p>Rajawa stopped flapping and spread his wings wide. To his surprise, the wind lifted <u>him</u> up. He glided above the waves and, for the first time, he was not afraid. Since that day, Rajawa has been the first eagle to welcome every storm.</p>"},
+  report: {judul:"Text 6 — Report", isi:"<p>Hornbills are large birds famous for their long, curved bills. Many species have a hollow structure on top of the bill called a casque. Hornbills live in tropical forests of Africa and Asia, and Indonesia is home to thirteen species of them.</p><p>Hornbills have a unique way of nesting. The female enters a hole in a tall tree and seals the entrance with mud and droppings, leaving only a narrow slit. Through this slit, the male feeds her and the chicks for several weeks.</p><p>Hornbills mainly eat fruits. Because they fly long distances and drop seeds far from the parent trees, they are often called the \"farmers of the forest\". Sadly, many hornbill species are now threatened by forest loss and illegal hunting.</p>"},
+  deskriptif: {judul:"Text 7 — Descriptive", isi:"<p>Borobudur is a magnificent Buddhist temple located in Magelang, Central Java. It was built in the 9th century during the Sailendra dynasty and is the largest Buddhist temple in the world.</p><p>The temple is built like a giant stepped pyramid. Its walls are decorated with 2,672 relief panels that tell stories of daily life and Buddhist teachings. On the upper circular terraces, there are 72 bell-shaped stupas with holes, and each of them contains a statue of Buddha. A large main stupa stands at the very top.</p><p>Visitors usually come early in the morning to watch the sunrise behind the mountains around the temple.</p>"},
+  prosedur: {judul:"Text 8 — Procedure", isi:"<p><b>How to Make a Simple Paper Airplane</b></p><p>Materials: one sheet of A4 paper.</p><p>Steps:</p><ol><li>Fold the paper in half lengthwise, then unfold it.</li><li>Fold the two top corners to the center line to form a point.</li><li>Fold the new slanted edges to the center line again.</li><li>Fold the plane in half along the center line.</li><li>Fold each side down to make the wings, leaving about 2 cm for the body.</li><li>Hold the body, raise the wings slightly, and throw the plane gently forward.</li></ol>"},
+  lagu: {judul:"Text 9 — Song (original lyrics)", isi:"<p><b>Wings of Tomorrow</b></p><p>I was a seed beneath the rain,<br>I learned to grow through every pain.<br>Now the sky is calling me,<br>A runway stretching to the sea.</p><p><i>Chorus:</i><br>Spread your wings of tomorrow,<br>Leave behind the fear and sorrow,<br>Every step and every fall<br>Makes you ready for it all.</p>"}
+};
+
+window.SOAL.ing = [
+  /* LISTENING */
+  {t:"Listening", s:["Man: Excuse me, could you tell me where the library is?","Woman: Sure. Go straight, then turn left at the canteen. It's next to the science lab."], q:"Where is the library?", o:["Next to the canteen","Next to the science lab","Behind the main hall","In front of the canteen","Opposite the science lab"], a:1,
+   p:"The woman says: \"It's next to the science lab.\" The canteen is only where you turn left."},
+  {t:"Listening", s:["Woman: Dika, you look tired. What's wrong?","Man: I stayed up until midnight finishing my physics project."], q:"Why is Dika tired?", o:["He is sick","He went jogging in the morning","He stayed up late to finish a project","He played games until midnight","He studied for a math test"], a:2,
+   p:"Dika stayed up until midnight finishing his physics project."},
+  {t:"Listening", s:["Man: Would you like to join our study group on Saturday?","Woman: I'd love to, but I have to visit my grandmother."], q:"What does the woman mean?", o:["She will join the study group","She will bring her grandmother","She can't join the study group","She doesn't like studying","She will join on Sunday"], a:2,
+   p:"\"I'd love to, but …\" is a polite way of refusing an invitation."},
+  {t:"Listening", s:["Announcer: Attention, please. The flight to Solo, scheduled to depart at nine fifteen, has been delayed for forty-five minutes. We apologize for the inconvenience."], q:"What time will the flight depart?", o:["9.15","9.45","10.00","10.15","10.45"], a:2,
+   p:"9.15 + 45 minutes = 10.00."},
+  {t:"Listening", s:["Man: Congratulations on winning the math olympiad, Sari!","Woman: Thank you so much. I couldn't have done it without my teacher."], q:"What is the man doing?", o:["Apologizing to Sari","Congratulating Sari","Inviting Sari","Asking for Sari's help","Complaining to Sari"], a:1,
+   p:"\"Congratulations on …\" is an expression of congratulating."},
+  {t:"Listening", s:["Woman: How often do you go jogging?","Man: Three times a week, usually on Monday, Wednesday, and Friday mornings."], q:"On which day does the man go jogging?", o:["Tuesday","Thursday","Wednesday","Saturday","Sunday"], a:2,
+   p:"He jogs on Monday, Wednesday, and Friday."},
+  {t:"Listening", s:["Man: I think we should take the bus to the museum. It's cheaper.","Woman: I agree it's cheaper, but the train is much faster, and we only have two hours."], q:"Why does the woman prefer the train?", o:["It is cheaper","It is more comfortable","It is faster","It stops near her house","The bus is full"], a:2,
+   p:"She says the train is much faster and they have limited time."},
+  {t:"Listening", s:["Woman: May I borrow your calculator?","Man: Sorry, calculators are not allowed during this test. Please put your bag at the back of the room."], q:"Where are the speakers most probably?", o:["In a shop","In an exam room","In a library","At a bus station","In a canteen"], a:1,
+   p:"\"Calculators are not allowed during this test\" shows they are in an exam room."},
+  {t:"Listening", s:["Man: How much are these notebooks?","Woman: Twelve thousand rupiah each. But if you buy three, you only pay thirty thousand."], q:"How much money does the man save if he buys three notebooks?", o:["Rp3,000","Rp6,000","Rp12,000","Rp30,000","Rp36,000"], a:1,
+   p:"Normal price 3 × 12,000 = 36,000. Special price 30,000. Saving = 6,000."},
+  {t:"Listening", s:["Woman: What do you want to be in the future?","Man: I want to be an aerospace engineer. I'd like to design aircraft for Indonesia."], q:"What does the man want to be?", o:["A pilot","An aerospace engineer","A soldier","A teacher","A flight attendant"], a:1,
+   p:"He says: \"I want to be an aerospace engineer.\""},
+  /* READING */
+  {t:"Announcement", g:"pengumuman", q:"The announcement is mainly addressed to …", o:["all teachers","the principal","Grade 9 students","Mr. Hendra","parents"], a:2, p:"\"To all Grade 9 students\"."},
+  {t:"Announcement", g:"pengumuman", q:"When is the last day to register a project?", o:["Friday, 14 February","Tuesday, 11 February","Monday, 10 February","in March","Friday, 7 February"], a:1, p:"\"no later than Tuesday, 11 February\". 14 February is the day of the fair."},
+  {t:"Announcement", g:"pengumuman", q:"The underlined word \"represent\" is closest in meaning to …", o:["act on behalf of","compete against","present a gift to","replace","leave"], a:0, p:"To represent the school = to act on behalf of (mewakili) the school."},
+  {t:"Invitation", g:"undangan", q:"What is the purpose of the text?", o:["To tell about a birthday party that happened","To invite Raka to a birthday party","To describe Nadia's house","To ask Raka to buy a gift","To cancel a party"], a:1, p:"It is an invitation letter."},
+  {t:"Invitation", g:"undangan", q:"What should Raka do before 20 March?", o:["Buy a blue shirt","Come to Nadia's house","Confirm whether he will come","Call Nadia's family","Prepare a speech"], a:2, p:"\"Please confirm your attendance to Nadia by Thursday, 20 March.\""},
+  {t:"Invitation", g:"undangan", q:"From the text, we know that the party will last for …", o:["one hour","two hours","three hours","four hours","the whole day"], a:2, p:"4 p.m. – 7 p.m. = three hours."},
+  {t:"Personal letter", g:"surat", q:"What is the main idea of the second paragraph?", o:["Tari misses her mother's cooking","Tari's daily schedule and adapting to English lessons","Ayu comes from Medan","Tari wants to go back home","Breakfast is at 6.15"], a:1, p:"Paragraph 2 describes the strict schedule and her difficulty with English lessons."},
+  {t:"Personal letter", g:"surat", q:"The underlined word \"it\" refers to …", o:["breakfast","morning exercise","studying in English","the roommate","the school"], a:2, p:"\"Most lessons are taught in English. At first it was really hard …\" → it = having lessons in English."},
+  {t:"Personal letter", g:"surat", q:"What does Tari miss most?", o:["Her roommate","Her sister in Makassar","Her mother's fish soup","Sleeping late","Her old school"], a:2, p:"\"The thing I miss most is Mom's fish soup.\""},
+  {t:"Personal letter", g:"surat", q:"What can we infer about Tari?", o:["She is unhappy and wants to quit","She is adapting well with help from her friend","She dislikes the food at school","She has known Ayu since childhood","She is older than Lia"], a:1, p:"She found it hard at first, but Ayu helps her and she asks Lia to tell Mom she is doing fine."},
+  {t:"Recount", g:"recount", q:"What did the students do first at the museum?", o:["Tried a flight simulator","Had lunch","Listened to a guide explain history","Walked through the hangar","Took a bus"], a:2, p:"\"First, a guide explained the history of the Indonesian Air Force.\""},
+  {t:"Recount", g:"recount", q:"How long was the trip from school to the museum?", o:["About one hour","About two hours","About three hours","About six hours","About eight hours"], a:1, p:"They left at 6 a.m. and arrived \"about two hours later\"."},
+  {t:"Recount", g:"recount", q:"The underlined word \"determined\" is closest in meaning to …", o:["confused","bored","firmly decided","afraid","tired"], a:2, p:"Determined = having a strong will to do something (bertekad)."},
+  {t:"Recount", g:"recount", q:"What is the communicative purpose of the text?", o:["To describe a museum in detail","To tell past events for information or entertainment","To explain how a simulator works","To persuade readers to visit Yogyakarta","To give instructions"], a:1, p:"A recount text retells past experiences in chronological order."},
+  {t:"Narrative", g:"naratif", q:"What is the complication of the story?", o:["Rajawa's brothers learned to fly","A storm broke the nest and Rajawa fell","Rajawa welcomed every storm","Rajawa glided above the waves","Rajawa's mother gave advice"], a:1, p:"The problem peaks when the storm breaks the nest and Rajawa falls."},
+  {t:"Narrative", g:"naratif", q:"The underlined word \"him\" refers to …", o:["the wind","Rajawa's brother","Rajawa","the sea","Rajawa's father"], a:2, p:"\"the wind lifted him up\" — him = Rajawa."},
+  {t:"Narrative", g:"naratif", q:"What lesson can we learn from the story?", o:["Never leave your nest","Storms are dangerous for birds","Facing our fear calmly can help us overcome it","Always listen to your brothers","Eagles should live near the sea"], a:2, p:"Rajawa overcomes his fear by calmly following his mother's advice."},
+  {t:"Narrative", g:"naratif", q:"How did Rajawa finally manage to fly?", o:["He flapped his wings as hard as he could","His brothers carried him","He spread his wings and let the wind carry him","He jumped into the sea","He waited until the storm ended"], a:2, p:"He stopped flapping and spread his wings wide, as his mother advised."},
+  {t:"Report", g:"report", q:"What does the text mainly discuss?", o:["How to protect forests","Hornbills in general","The life of one particular hornbill","Indonesian forests","Illegal hunting"], a:1, p:"A report text describes things in general — here, hornbills."},
+  {t:"Report", g:"report", q:"According to the text, what does the female hornbill do when nesting?", o:["She builds a nest on the ground","She seals herself inside a tree hole","She leaves the eggs with the male","She feeds the male through a slit","She moves to a new tree every day"], a:1, p:"The female enters a tree hole and seals the entrance, leaving a narrow slit."},
+  {t:"Report", g:"report", q:"Why are hornbills called \"farmers of the forest\"?", o:["They plant trees with their bills","They spread seeds far from the parent trees","They eat insects that damage plants","They live near farms","They dig the soil"], a:1, p:"They eat fruits, fly long distances, and drop the seeds far away."},
+  {t:"Report", g:"report", q:"According to the text, what threatens many hornbill species today?", o:["Storms and floods","Forest loss and illegal hunting","Lack of fruit in the forest","Other bigger birds","Climate in Africa"], a:1, p:"\"many hornbill species are now threatened by forest loss and illegal hunting\"."},
+  {t:"Descriptive", g:"deskriptif", q:"What is the main idea of the second paragraph?", o:["The history of the Sailendra dynasty","The shape and decorations of the temple","The best time to visit the temple","The location of Magelang","The stories of daily life"], a:1, p:"Paragraph 2 describes the shape (stepped pyramid), reliefs, stupas, and the main stupa."},
+  {t:"Descriptive", g:"deskriptif", q:"Where is Borobudur located?", o:["Yogyakarta","Boyolali","Magelang, Central Java","Solo","East Java"], a:2, p:"\"located in Magelang, Central Java\"."},
+  {t:"Descriptive", g:"deskriptif", q:"How many stupas with holes are on the upper circular terraces?", o:["9","72","504","2,672","1"], a:1, p:"\"there are 72 bell-shaped stupas with holes\". 2,672 is the number of relief panels."},
+  {t:"Procedure", g:"prosedur", q:"What should you do right after folding the two top corners to the center line?", o:["Fold the plane in half","Fold the slanted edges to the center line again","Make the wings","Throw the plane","Unfold the paper"], a:1, p:"Step 3 follows step 2: fold the new slanted edges to the center line again."},
+  {t:"Procedure", g:"prosedur", q:"What should you do just before throwing the plane?", o:["Fold the paper in half","Unfold the wings","Raise the wings slightly while holding the body","Fold the top corners","Cut the paper"], a:2, p:"Step 6: hold the body, raise the wings slightly, and throw the plane gently forward."},
+  {t:"Procedure", g:"prosedur", q:"The text is written to …", o:["describe a paper airplane","tell the history of airplanes","explain how to make a paper airplane","report about types of paper","entertain readers"], a:2, p:"A procedure text tells the steps to make or do something."},
+  {t:"Song", g:"lagu", q:"What is the main message of the song?", o:["Planes are faster than ships","Failures and difficulties prepare us for success","We should stay at home","Rain is bad for seeds","Flying is dangerous"], a:1, p:"\"Every step and every fall / Makes you ready for it all\"."},
+  {t:"Song", g:"lagu", q:"\"A runway stretching to the sea\" in the song describes …", o:["a real airport near the beach","a long road to the beach","an open path toward the future","a ship leaving the port","a storm over the sea"], a:2, p:"It is a figurative expression: the runway symbolizes a path or opportunity toward the future."}
+];
+
+/* Acak urutan pilihan secara tetap (seeded) agar kunci jawaban tersebar merata dan sama setiap kali dibuka */
+(function(){
+  function rng(seed){return function(){seed=(seed*1103515245+12345)%2147483648;return seed/2147483648;};}
+  var n=1;
+  ["mtk","ipa","ing"].forEach(function(k){
+    window.SOAL[k].forEach(function(x){
+      var r=rng(n+=15), idx=[0,1,2,3,4];
+      for(var i=4;i>0;i--){var j=Math.floor(r()*(i+1));var t=idx[i];idx[i]=idx[j];idx[j]=t;}
+      var o=idx.map(function(i){return x.o[i];});
+      x.a=idx.indexOf(x.a); x.o=o;
+    });
+  });
+})();
+
+</script>
+<script>
+/* Ringkasan materi per bidang. k = konsep kunci, r = rumus/fakta, j = jebakan & tips, en = istilah bahasa Inggris */
+window.MATERI = [
+ {id:"mtk", nama:"Matematika", sumber:"Kisi-kisi resmi: Bilangan, Aljabar, Geometri & Pengukuran, Statistika & Peluang", topik:[
+  {judul:"Operasi bilangan bulat & pecahan", k:["Urutan operasi: kurung → pangkat/akar → kali/bagi (kiri ke kanan) → tambah/kurang (kiri ke kanan).","(−) × (−) = (+); (−) × (+) = (−). Mengurangi bilangan negatif = menambah.","FPB untuk membagi rata / mencari ukuran terbesar; KPK untuk jadwal yang bertemu lagi."], r:["a − (−b) = a + b","KPK × FPB = a × b (untuk dua bilangan)"], j:"Soal skor tes (+4 benar, −1 salah, 0 kosong) sering muncul. Hitung banyak salah = dijawab − benar.", en:"integer, sum, difference, product, quotient, LCM, GCF"},
+  {judul:"Perbandingan & skala", k:["Senilai: satu naik, yang lain naik (harga–jumlah barang).","Berbalik nilai: satu naik, yang lain turun (pekerja–waktu, kecepatan–waktu).","Skala = jarak peta : jarak sebenarnya. 1 km = 100.000 cm."], r:["Senilai: a₁/b₁ = a₂/b₂","Berbalik: a₁ × b₁ = a₂ × b₂","Soal pekerja: total kerja = pekerja × hari"], j:"Soal pekerjaan terhenti: hitung sisa pekerjaan dan sisa hari, lalu cari pekerja yang dibutuhkan, kurangi pekerja awal.", en:"ratio, proportion, scale, directly / inversely proportional"},
+  {judul:"Bilangan berpangkat & bentuk akar", k:["Samakan basis dulu: 4 = 2², 8 = 2³, 27 = 3³.","Sederhanakan akar dengan faktor kuadrat: √72 = √(36×2) = 6√2.","Merasionalkan: kalikan dengan sekawan, (a − √b)(a + √b) = a² − b."], r:["aᵐ × aⁿ = aᵐ⁺ⁿ;  aᵐ : aⁿ = aᵐ⁻ⁿ;  (aᵐ)ⁿ = aᵐⁿ","a⁰ = 1;  a⁻ⁿ = 1/aⁿ;  a^(m/n) = ⁿ√aᵐ","√a × √b = √(ab)"], j:"√a + √b ≠ √(a + b). Hafalkan kuadrat 1–30 dan pangkat 2 sampai 2¹⁰ = 1.024 karena tidak boleh pakai kalkulator.", en:"exponent, power, square root, simplify, rationalize"},
+  {judul:"Pola, barisan & deret", k:["Cek selisih: tetap → aritmetika; selisih tingkat dua tetap → pola kuadrat; rasio tetap → geometri.","Pola khusus: persegi n², persegi panjang n(n+1), segitiga n(n+1)/2."], r:["Aritmetika: Uₙ = a + (n−1)b;  Sₙ = n/2 (2a + (n−1)b) = n/2 (a + Uₙ)","Geometri: Uₙ = a·rⁿ⁻¹;  Sₙ = a(rⁿ − 1)/(r − 1)","b = (Uₚ − U_q)/(p − q)"], j:"Soal pembelahan bakteri/amoeba: banyak pembelahan = total waktu : waktu sekali membelah.", en:"pattern, sequence, series, term, common difference, ratio"},
+  {judul:"Bentuk aljabar & faktorisasi", k:["Suku sejenis: variabel dan pangkatnya sama.","Faktorisasi ax² + bx + c: cari dua bilangan dengan hasil kali a×c dan jumlah b."], r:["(a ± b)² = a² ± 2ab + b²","a² − b² = (a + b)(a − b)"], j:"(a − b)² bukan a² − b². Selalu cek jawaban faktorisasi dengan mengalikannya kembali.", en:"algebraic expression, like terms, coefficient, factorize, expand"},
+  {judul:"Persamaan & pertidaksamaan linear", k:["PLSV: hilangkan penyebut dengan mengalikan KPK semua penyebut.","PtLSV: jika dikali/dibagi bilangan negatif, tanda pertidaksamaan dibalik.","SPLDV: eliminasi, substitusi, atau gabungan. Kadang cukup menjumlahkan kedua persamaan."], r:["Soal umur: tulis umur sekarang dulu, lalu ‘n tahun lalu’ = umur − n"], j:"Untuk soal ‘harga 1 buku + 1 pena’, coba jumlahkan atau kurangkan persamaan dulu, tidak perlu mencari x dan y.", en:"equation, inequality, solution set, system of linear equations, eliminate, substitute"},
+  {judul:"Himpunan", k:["n(A ∪ B) = n(A) + n(B) − n(A ∩ B).","Anggota yang ‘tidak suka keduanya’ ada di luar lingkaran diagram Venn.","Anggota himpunan tidak dihitung ganda (huruf ‘A’ di DIRGANTARA dihitung sekali)."], r:["Banyak himpunan bagian = 2ⁿ","Himpunan bagian k anggota = C(n,k) → segitiga Pascal"], j:"Baca baik-baik: ‘hanya suka matematika’ ≠ ‘suka matematika’.", en:"set, subset, union, intersection, complement, Venn diagram"},
+  {judul:"Relasi, fungsi & garis lurus", k:["Fungsi: setiap anggota domain punya tepat satu pasangan.","f(x) = ax + b: cari a dan b dari dua nilai yang diketahui.","Sejajar → gradien sama. Tegak lurus → m₁ × m₂ = −1."], r:["Banyak pemetaan A ke B = n(B)ⁿ⁽ᴬ⁾","m = (y₂ − y₁)/(x₂ − x₁)","ax + by + c = 0 → m = −a/b","y − y₁ = m(x − x₁)"], j:"Hati-hati tanda negatif saat menghitung gradien dari dua titik.", en:"function, domain, range, gradient/slope, parallel, perpendicular, intercept"},
+  {judul:"Garis, sudut, segitiga & segiempat", k:["Berpelurus = 180°, berpenyiku = 90°. Sudut dalam segitiga = 180°.","Garis sejajar dipotong garis lain: sudut sehadap & dalam berseberangan sama besar.","Belah ketupat: diagonal saling tegak lurus dan membagi dua sama panjang."], r:["L belah ketupat / layang-layang = ½ d₁ d₂","L trapesium = ½ (a + b) t","Jumlah sudut segi-n = (n − 2) × 180°"], j:"Gambar sendiri bangunnya di kertas buram. Hampir semua soal geometri jadi jelas setelah digambar.", en:"angle, supplementary, complementary, rhombus, trapezoid, perimeter, area"},
+  {judul:"Teorema Pythagoras", k:["c² = a² + b² (c = sisi miring).","Tripel populer: 3-4-5, 5-12-13, 8-15-17, 7-24-25, 9-40-41, 20-21-29 dan kelipatannya.","Segitiga istimewa 45°: 1 : 1 : √2; 30°-60°: 1 : √3 : 2."], r:["c² > a² + b² → tumpul; c² < a² + b² → lancip"], j:"Soal tangga bergeser: hitung tinggi sebelum dan sesudah, lalu kurangkan.", en:"hypotenuse, right triangle, Pythagorean triple"},
+  {judul:"Lingkaran", k:["Busur & juring sebanding dengan sudut pusat.","Sudut keliling = ½ sudut pusat yang menghadap busur sama.","Garis singgung tegak lurus jari-jari di titik singgung."], r:["K = 2πr;  L = πr²","Busur = α/360 × 2πr;  Juring = α/360 × πr²","GSPL = √(d² − (R − r)²);  GSPD = √(d² − (R + r)²)"], j:"Gunakan π = 22/7 jika r kelipatan 7, π = 3,14 jika tidak.", en:"radius, diameter, arc, sector, chord, tangent, central angle"},
+  {judul:"Bangun ruang", k:["Prisma & tabung: V = luas alas × tinggi.","Limas & kerucut: V = ⅓ × luas alas × tinggi.","Tinggi limas/kerucut dicari dengan Pythagoras dari garis pelukis atau tinggi sisi tegak."], r:["Kerucut: L = πr(r + s)","Tabung: L = 2πr(r + t)","Bola: V = 4/3 πr³;  L = 4πr²","Prisma: L = 2 × alas + keliling alas × t"], j:"Bedakan luas permukaan dan volume (pilihan jawaban sering memuat keduanya). Bola dalam tabung: V tabung : V bola = 3 : 2.", en:"prism, pyramid, cylinder, cone, sphere, slant height, surface area, volume"},
+  {judul:"Kesebangunan & kekongruenan", k:["Sebangun: sudut bersesuaian sama, sisi bersesuaian sebanding.","Kongruen: bentuk dan ukuran sama persis (sisi-sisi-sisi, sisi-sudut-sisi, sudut-sisi-sudut).","Segitiga dengan garis sejajar alas → sebangun."], r:["AD/AB = AE/AC = DE/BC","Pada segitiga siku-siku dengan garis tinggi: AD² = BD × DC"], j:"Pembanding harus sisi utuh (AB), bukan potongan (DB).", en:"similar, congruent, corresponding sides, scale factor"},
+  {judul:"Statistika", k:["Mean = jumlah data : banyak data. Median = nilai tengah setelah diurutkan. Modus = paling sering muncul.","Data genap: median = rata-rata dua data tengah."], r:["Jumlah data = mean × n","Mean gabungan = (n₁x̄₁ + n₂x̄₂)/(n₁ + n₂)"], j:"Soal ‘satu data dikeluarkan/ditambah’: selalu kerjakan lewat JUMLAH data, bukan rata-rata.", en:"mean, median, mode, range, frequency, data"},
+  {judul:"Peluang", k:["P(A) = n(A)/n(S). 0 ≤ P ≤ 1.","Ruang sampel 2 dadu = 36; 3 koin = 8.","Peluang komplemen: P(bukan A) = 1 − P(A).","Frekuensi harapan = P(A) × banyak percobaan."], r:["Jumlah 2 dadu = 7 paling sering (6 cara)"], j:"Tulis pasangan dadu secara sistematis agar tidak ada yang terlewat.", en:"probability, sample space, outcome, event, fair dice, expected frequency"}
+ ]},
+ {id:"fis", nama:"Fisika", sumber:"Silabus IPA terbaru (gambar) + kisi-kisi resmi", topik:[
+  {judul:"Besaran, satuan & pengukuran", k:["7 besaran pokok: panjang (m), massa (kg), waktu (s), suhu (K), kuat arus (A), intensitas cahaya (cd), jumlah zat (mol).","Jangka sorong ketelitian 0,1 mm (0,01 cm); mikrometer sekrup 0,01 mm."], r:["Hasil = skala utama + skala nonius/putar","ρ = m/V (1 g/cm³ = 1.000 kg/m³)"], j:"Volume benda tak beraturan = kenaikan air di gelas ukur.", en:"base quantity, derived quantity, unit, vernier caliper, micrometer screw gauge, density"},
+  {judul:"Zat & kalor", k:["Wujud zat & perubahannya: mencair, membeku, menguap, mengembun, menyublim, mendeposisi.","Saat berubah wujud suhu tetap (kalor laten).","Perpindahan kalor: konduksi, konveksi, radiasi.","Pemuaian: celah rel kereta, kabel listrik kendur saat siang."], r:["Q = m c ΔT;  Q = m L","Asas Black: Q lepas = Q terima","ΔL = L₀ α ΔT","°C : °R : °F(−32) : K(−273) = 5 : 4 : 9 : 5"], j:"Soal es → air: pecah menjadi 3 tahap (naik suhu es, melebur, naik suhu air).", en:"heat, temperature, specific heat capacity, latent heat, expansion, conduction"},
+  {judul:"Energi, usaha & daya", k:["Energi mekanik = Ep + Ek, tetap jika tanpa gesekan.","Bentuk energi & perubahannya (contoh: baterai kimia → listrik → cahaya).","Pesawat sederhana: tuas, katrol, bidang miring memperkecil gaya, bukan usaha."], r:["Ep = mgh;  Ek = ½ mv²","W = F × s;  P = W/t","Tuas: F × lk = w × lb;  KM = w/F"], j:"Ek di suatu ketinggian = Ep yang hilang = mg(h₁ − h₂).", en:"kinetic energy, potential energy, work, power, lever, pulley, inclined plane"},
+  {judul:"Gerak & gaya", k:["GLB: kecepatan tetap. GLBB: percepatan tetap.","Hukum Newton I (kelembaman), II (F = ma), III (aksi-reaksi).","Gaya gesek melawan arah gerak."], r:["GLB: s = v t","GLBB: v = v₀ + at;  s = v₀t + ½at²;  v² = v₀² + 2as","ΣF = m a;  w = m g"], j:"Jarak pada grafik v–t = luas di bawah grafik.", en:"velocity, acceleration, force, friction, inertia, Newton's laws"},
+  {judul:"Fluida & tekanan", k:["Tekanan zat padat bergantung gaya dan luas bidang tekan.","Hukum Pascal: tekanan diteruskan ke segala arah (dongkrak hidrolik).","Archimedes: gaya apung = berat zat cair yang dipindahkan. Terapung, melayang, tenggelam."], r:["P = F/A","Ph = ρ g h","F₁/A₁ = F₂/A₂","Fa = ρ g V = w udara − w dalam air"], j:"h pada tekanan hidrostatis diukur dari PERMUKAAN zat cair, bukan dari dasar.", en:"pressure, fluid, buoyant force, hydrostatic pressure, float, sink"},
+  {judul:"Getaran, gelombang & bunyi", k:["1 getaran: A–B–C–B–A. 1 gelombang transversal: 1 bukit + 1 lembah; longitudinal: 1 rapatan + 1 renggangan.","Bunyi butuh medium; paling cepat di zat padat.","Infrasonik < 20 Hz < audiosonik < 20.000 Hz < ultrasonik."], r:["f = n/t;  T = 1/f","v = λ f","Pantulan: d = v t / 2"], j:"Ingat dibagi 2 untuk soal gema/sonar.", en:"vibration, frequency, period, amplitude, wavelength, echo, ultrasonic"},
+  {judul:"Cahaya & optika", k:["Cermin cekung (f +), cermin cembung (f −, bayangan selalu maya tegak diperkecil).","Lensa cembung (+), lensa cekung (−).","Mata: miopi → lensa cekung; hipermetropi → lensa cembung."], r:["1/f = 1/s + 1/s'","M = |s'/s| = h'/h","P = 1/f (f dalam meter) → dioptri","Miopi: P = −100/PR (cm)"], j:"s' positif → nyata & terbalik; s' negatif → maya & tegak.", en:"reflection, refraction, concave, convex, focal length, image, magnification"},
+  {judul:"Kelistrikan & kemagnetan", k:["Listrik statis: muatan sejenis tolak-menolak, tak sejenis tarik-menarik.","Seri: arus sama. Paralel: tegangan sama.","Induksi elektromagnetik: GGL timbul karena perubahan medan magnet (generator, trafo)."], r:["V = I R","Seri: R = R₁ + R₂;  Paralel: 1/R = 1/R₁ + 1/R₂","W = V I t;  P = V I","Trafo: Vs/Vp = Ns/Np = Ip/Is","Biaya = kWh × tarif"], j:"Trafo step-up: Ns > Np (tegangan naik, arus turun).", en:"electric current, voltage, resistance, series, parallel, transformer, magnetic field"},
+  {judul:"Ilmu Pengetahuan Bumi & Antariksa (IPBA)", k:["Rotasi bumi → siang-malam, perbedaan waktu, gerak semu harian matahari.","Revolusi bumi → pergantian musim, gerak semu tahunan, rasi bintang berbeda.","Gerhana matahari: bulan di tengah, fase bulan baru. Gerhana bulan: bumi di tengah, bulan purnama.","Lapisan atmosfer: troposfer (cuaca), stratosfer (ozon), mesosfer (meteor terbakar), termosfer, eksosfer."], r:["Selisih 15° bujur = 1 jam","Pasang naik tertinggi saat bulan baru & purnama"], j:"Tanda bumi bulat: kapal terlihat tiang dulu, bayangan bumi saat gerhana bulan melengkung.", en:"rotation, revolution, eclipse, atmosphere, solar system, planet, orbit"}
+ ]},
+ {id:"bio", nama:"Biologi", sumber:"Silabus IPA terbaru (gambar)", topik:[
+  {judul:"Makhluk hidup & lingkungannya", k:["Ciri makhluk hidup: bernapas, bergerak, tumbuh, berkembang biak, iritabilitas, makan, ekskresi.","Komponen biotik & abiotik saling memengaruhi.","Pencemaran air (eutrofikasi), udara (CO, SO₂ → hujan asam), tanah (plastik, pestisida)."], r:[], j:"Eutrofikasi: pupuk → ledakan alga → O₂ terlarut turun → ikan mati.", en:"living things, environment, pollution, biotic, abiotic"},
+  {judul:"Keanekaragaman & klasifikasi", k:["Urutan takson: kingdom – filum/divisio – kelas – ordo – famili – genus – spesies.","Makin rendah takson, makin banyak persamaan ciri.","5 kingdom: Monera, Protista, Fungi, Plantae, Animalia."], r:["Binomial: <i>Genus spesies</i> (kapital–kecil, miring)"], j:"Hewan dalam satu genus pasti satu famili, belum tentu sebaliknya.", en:"classification, taxon, species, genus, binomial nomenclature, vertebrate, invertebrate"},
+  {judul:"Organisasi kehidupan & sel", k:["Sel → jaringan → organ → sistem organ → organisme.","Sel tumbuhan: dinding sel, kloroplas, vakuola besar. Sel hewan: sentriol, tanpa dinding sel.","Mitokondria = respirasi sel (energi); ribosom = sintesis protein."], r:[], j:"Daun = organ; epidermis = jaringan.", en:"cell, tissue, organ, organ system, nucleus, chloroplast, mitochondria"},
+  {judul:"Ekologi", k:["Individu → populasi → komunitas → ekosistem → biosfer.","Rantai & jaring makanan: produsen → konsumen I → II → III, dekomposer.","Simbiosis: mutualisme (+,+), komensalisme (+,0), parasitisme (+,−).","Piramida energi selalu mengerucut (hanya ±10% energi berpindah)."], r:[], j:"Jika satu mata rantai hilang: mangsanya bertambah, pemangsanya berkurang.", en:"ecosystem, population, community, food chain, food web, producer, consumer, decomposer, symbiosis"},
+  {judul:"Struktur & fungsi tumbuhan", k:["Xilem: air & mineral dari akar ke daun. Floem: hasil fotosintesis ke seluruh tubuh.","Stomata: pertukaran gas & transpirasi.","Fotosintesis di kloroplas butuh cahaya, CO₂, air → glukosa + O₂."], r:["6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂"], j:"Percobaan Ingenhousz membuktikan O₂; Sachs membuktikan amilum (uji iodin → biru kehitaman).", en:"xylem, phloem, stomata, photosynthesis, transpiration, chlorophyll"},
+  {judul:"Sistem pada manusia & hewan", k:["Pencernaan: mulut (amilase) → lambung (pepsin, HCl, renin) → usus halus (penyerapan) → usus besar.","Peredaran: besar (jantung → tubuh → jantung), kecil (jantung → paru → jantung).","Pernapasan: inspirasi = diafragma kontraksi; ekspirasi = diafragma relaksasi.","Ekskresi ginjal: filtrasi → reabsorpsi → augmentasi.","Hewan: ikan (insang), serangga (trakea), cacing (kulit), burung (paru + pundi udara)."], r:[], j:"Arteri pulmonalis membawa darah kaya CO₂ — satu-satunya arteri yang begitu.", en:"digestive, circulatory, respiratory, excretory system, enzyme, artery, vein, kidney"},
+  {judul:"Reproduksi & pewarisan sifat", k:["Gen dominan (huruf besar) menutupi resesif.","Monohibrid F2: fenotipe 3 : 1, genotipe 1 : 2 : 1.","Dihibrid F2: 9 : 3 : 3 : 1.","Perkembangbiakan vegetatif (stek, cangkok, tunas) & generatif."], r:["Macam gamet = 2ⁿ (n = pasangan heterozigot)"], j:"Gunakan papan Punnett, jangan menebak rasio.", en:"inheritance, gene, dominant, recessive, genotype, phenotype, cross"},
+  {judul:"Bioteknologi", k:["Konvensional: memakai mikroorganisme langsung (tempe, tapai, yoghurt, kecap, nata de coco).","Modern: rekayasa genetika, kultur jaringan, kloning, tanaman transgenik, insulin."], r:["Tempe – Rhizopus; Yoghurt – Lactobacillus; Tapai/roti – Saccharomyces; Nata – Acetobacter; Kecap – Aspergillus"], j:"Kultur jaringan termasuk bioteknologi modern.", en:"biotechnology, fermentation, genetic engineering, tissue culture, transgenic"},
+  {judul:"Forensik", k:["Sidik jari dan DNA bersifat unik pada tiap orang (kecuali kembar identik untuk DNA).","Golongan darah ABO ditentukan antigen di eritrosit: uji dengan serum anti-A dan anti-B.","Kromatografi tinta, analisis serat/rambut, entomologi forensik (serangga untuk perkiraan waktu kematian)."], r:["Menggumpal anti-A saja → A; anti-B saja → B; keduanya → AB; tidak keduanya → O"], j:"Topik baru di silabus: latih membaca data hasil uji, bukan hafalan.", en:"forensic, fingerprint, DNA profiling, blood type, agglutination, evidence"},
+  {judul:"Eksperimen & metode ilmiah", k:["Langkah: masalah → hipotesis → eksperimen → analisis data → kesimpulan.","Variabel bebas (diubah), terikat (diukur), kontrol (dibuat sama).","Kelompok kontrol sebagai pembanding."], r:[], j:"Kalau ditanya variabel terikat, cari apa yang DIUKUR atau diamati hasilnya.", en:"hypothesis, independent variable, dependent variable, controlled variable, observation, conclusion"}
+ ]},
+ {id:"kim", nama:"Kimia", sumber:"Silabus IPA terbaru (gambar) — sebagian setara SMA kelas X", topik:[
+  {judul:"Atom, ion, molekul, unsur & senyawa", k:["Proton = nomor atom (Z); neutron = A − Z; elektron = Z pada atom netral.","Kation (+) melepas elektron; anion (−) menerima elektron.","Unsur: satu jenis atom. Senyawa: ≥ 2 unsur, perbandingan tetap. Campuran: tanpa perbandingan tetap."], r:["Lambang: Na natrium, K kalium, Fe besi, Cu tembaga, Ag perak, Au emas, Hg raksa, Pb timbal, Sn timah"], j:"O₂, N₂, P₄ = molekul unsur (bukan senyawa).", en:"atom, ion, molecule, element, compound, proton, neutron, electron"},
+  {judul:"Asam, basa & garam", k:["Asam: pH < 7, memerahkan lakmus biru, rasa masam. Basa: pH > 7, membirukan lakmus merah, licin.","Indikator alami: kunyit, kubis ungu. Indikator universal menunjukkan pH.","Asam + basa → garam + air (netralisasi)."], r:["pH turun 1 → [H⁺] naik 10 kali"], j:"Lakmus merah tetap merah dan lakmus biru tetap biru → netral.", en:"acid, base, salt, indicator, litmus, neutralization, pH"},
+  {judul:"Zat aditif & psikotropika", k:["Aditif: pewarna (tartrazin), pemanis (aspartam, sakarin, siklamat), pengawet (natrium benzoat), penyedap (MSG).","Zat adiktif menimbulkan ketergantungan (nikotin, kafein, alkohol).","Golongan efek: stimulan (merangsang), depresan (menekan), halusinogen."], r:[], j:"Pewarna tekstil (rhodamin B, metanil yellow) dan boraks/formalin dilarang untuk makanan.", en:"additive, preservative, sweetener, addictive substance, stimulant, depressant"},
+  {judul:"Stoikiometri (dasar)", k:["1 mol = 6,02 × 10²³ partikel (bilangan Avogadro).","Mr = jumlah Ar semua atom dalam rumus.","Hukum kekekalan massa (Lavoisier) dan perbandingan tetap (Proust)."], r:["n = massa / Mr","Jumlah partikel = n × 6,02 × 10²³","Gas STP: V = n × 22,4 L"], j:"Materi ini biasanya baru di SMA kelas X — latih konsep mol dari dasar.", en:"mole, molar mass, Avogadro's number, stoichiometry, law of conservation of mass"},
+  {judul:"Reaksi & ikatan kimia", k:["Penyetaraan: jumlah tiap atom kiri = kanan; setarakan O dan H terakhir.","Ciri reaksi kimia: perubahan warna, gas, endapan, perubahan suhu.","Ikatan ion: logam + nonlogam (serah-terima elektron). Kovalen: nonlogam + nonlogam (pemakaian bersama)."], r:["Pembakaran hidrokarbon: CₓHᵧ + O₂ → CO₂ + H₂O"], j:"HCl berikatan kovalen walau larutannya asam kuat.", en:"chemical reaction, balance equation, ionic bond, covalent bond, physical change, chemical change"},
+  {judul:"Campuran & pemisahan campuran", k:["Homogen: larutan (gula, garam, udara). Heterogen: suspensi (air + pasir), koloid (susu, santan).","Filtrasi (ukuran partikel), distilasi (titik didih), kristalisasi/penguapan, sublimasi, kromatografi (kecepatan rambat), sentrifugasi, corong pisah."], r:["Garam dari air laut → kristalisasi; minyak bumi → distilasi bertingkat; kapur barus/iodin → sublimasi"], j:"Kromatografi = jawaban untuk tinta, pigmen daun, dan analisis forensik.", en:"mixture, homogeneous, heterogeneous, filtration, distillation, chromatography, evaporation"}
+ ]},
+ {id:"ing", nama:"Bahasa Inggris", sumber:"Kisi-kisi resmi: 30 reading + 10 listening", topik:[
+  {judul:"Listening — interactional conversation", k:["Baca pilihan jawaban SEBELUM audio diputar agar tahu informasi yang dicari.","Kenali ungkapan: menolak sopan (I'd love to, but…), memberi selamat, meminta izin (May I…?), saran (I think we should…).","Soal waktu/harga sering butuh hitungan kecil (delay 45 menit, diskon)."], r:[], j:"Jawaban yang memuat kata persis dari audio belum tentu benar — perhatikan maknanya.", en:"Latihan harian: 15–20 menit podcast/video berbahasa Inggris lambat, lalu ringkas isinya."},
+  {judul:"Teks fungsional pendek", k:["Announcement: siapa, apa, kapan, di mana.","Invitation: acara, waktu, tempat, RSVP/konfirmasi.","Personal letter: tanggal, salam, isi, penutup; tujuan biasanya berbagi kabar."], r:[], j:"Bedakan tanggal acara dan tanggal batas (deadline).", en:"announcement, invitation, RSVP, deadline, attendance"},
+  {judul:"Recount & narrative", k:["Recount: orientation → events → reorientation; menceritakan pengalaman nyata (past tense).","Narrative: orientation → complication → resolution (→ moral value); cerita imajinatif/fabel/legenda.","Soal khas: urutan kejadian, complication, moral value, reference (it, him, they)."], r:[], j:"Untuk soal reference, ganti kata ganti dengan pilihan jawaban lalu baca ulang kalimatnya.", en:"past tense, chronological order, complication, resolution, moral value"},
+  {judul:"Report & descriptive", k:["Report: menggambarkan sesuatu secara UMUM (hornbills, volcanoes) — general classification + description.","Descriptive: menggambarkan sesuatu yang SPESIFIK (Borobudur, my cat) — identification + description.","Simple present tense."], r:[], j:"Kata kunci pembeda: umum (report) vs khusus/satu objek (descriptive).", en:"general classification, identification, description, simple present tense"},
+  {judul:"Procedure text", k:["Struktur: goal → materials → steps.","Kalimat perintah (imperative): Fold, Cut, Mix, Put.","Kata urutan: first, then, next, after that, finally."], r:[], j:"Soal ‘after step X’ — baca langkah sesudahnya, bukan sebelumnya.", en:"goal, materials, steps, imperative sentence"},
+  {judul:"Songs", k:["Pahami pesan/makna (message) dan bahasa kiasan (figurative language).","Cari rima dan kata yang diulang di chorus — biasanya inti pesan."], r:[], j:"Jangan mengartikan lirik secara harfiah; tanyakan ‘ini melambangkan apa?’.", en:"lyrics, chorus, message, figurative meaning, rhyme"},
+  {judul:"Vocabulary & grammar inti", k:["Synonym/antonym dalam konteks kalimat.","Tenses dasar: simple present, simple past, present perfect, future.","Kosakata IPA & Matematika berbahasa Inggris — 30–40% soal tahap 1 dan 75% soal tahap 2 berbahasa Inggris!"], r:[], j:"Target: 10 kata baru per hari dicatat di buku kosakata.", en:"synonym, antonym, context clue, tenses"}
+ ]}
+];
+
+</script>
+<script>
+/* Program 8 minggu (56 hari). Tiap hari: [Matematika, IPA, Bahasa Inggris, target capaian, tryout?]
+   tryout: "mtk" | "ipa" | "ing" | "all" → hari tryout yang ditautkan ke menu Tryout */
+window.RUTIN = [
+  "15 menit hitung cepat tanpa kalkulator (pecahan, akar, kuadrat 1–30)",
+  "15 menit listening bahasa Inggris pakai headset",
+  "10 istilah MTK/IPA dalam bahasa Inggris masuk buku kosakata",
+  "Tulis 3 kesalahan hari ini + cara benarnya di buku catatan kesalahan"
+];
+window.MINGGU = [
+  {judul:"Minggu 1 · Fondasi bilangan & konsep dasar IPA", target:"Hitung cepat lancar; paham besaran, kalor, sel"},
+  {judul:"Minggu 2 · Pola, barisan, aljabar · Energi & gerak", target:"Tryout Matematika pertama sebagai nilai awal"},
+  {judul:"Minggu 3 · Persamaan & himpunan · Fluida & tumbuhan", target:"Tryout IPA pertama sebagai nilai awal"},
+  {judul:"Minggu 4 · Garis lurus & geometri dasar · Gelombang & sistem organ", target:"Tryout B. Inggris pertama; semua mapel ≥ 65%"},
+  {judul:"Minggu 5 · Lingkaran & bangun ruang · Optik & listrik", target:"Tryout Matematika naik ≥ 10 poin dari tryout pertama"},
+  {judul:"Minggu 6 · Statistika & peluang · IPBA, genetika, stoikiometri", target:"Tryout IPA ≥ 75%"},
+  {judul:"Minggu 7 · Tambal kelemahan · Reaksi, ikatan & pemisahan", target:"Simulasi penuh 3 mapel; rata-rata ≥ 75%"},
+  {judul:"Minggu 8 · Pemantapan & persiapan hari H", target:"Simulasi penuh kedua ≥ 85%; kondisi prima"}
+];
+window.RENCANA = [
+  /* Minggu 1 */
+  ["Operasi bilangan bulat & pecahan","Fisika: besaran, satuan & pengukuran (jangka sorong, mikrometer)","Announcement: 2 teks + 6 soal","20 soal hitung campuran selesai < 20 menit, akurasi ≥ 80%"],
+  ["Perbandingan senilai & berbalik nilai","Fisika: zat & kalor — wujud zat, Q = m c ΔT","Invitation letter: 2 teks","15 soal perbandingan, akurasi ≥ 80%"],
+  ["Skala & soal cerita perbandingan (pekerja–hari)","Fisika: asas Black & pemuaian","Personal letter: main idea & reference","10 soal cerita tanpa melihat rumus"],
+  ["Bilangan berpangkat (samakan basis)","Biologi: makhluk hidup & lingkungan; klasifikasi","Listening: ungkapan congratulating, refusing, asking permission","Hafal 2¹–2¹⁰ dan 3¹–3⁵"],
+  ["Bentuk akar & merasionalkan penyebut","Biologi: organisasi kehidupan & sel","Recount text: urutan kejadian","15 soal akar, akurasi ≥ 80%"],
+  ["Review minggu 1: 30 soal campuran","Kimia: atom, ion, molekul, unsur & senyawa","30 kosakata MTK/IPA dalam bahasa Inggris","Nilai review ≥ 75%"],
+  ["Latihan acak Matematika (mode latihan)","Review IPA minggu 1","Evaluasi buku catatan kesalahan","Semua kesalahan minggu ini sudah dipahami ulang"],
+  /* Minggu 2 */
+  ["Pola bilangan (n², n(n+1), segitiga)","Fisika: energi, usaha & daya","Narrative: orientation–complication–resolution","10 soal pola tanpa salah"],
+  ["Barisan & deret aritmetika","Fisika: gerak lurus GLB & GLBB","Narrative: moral value & reference","Rumus Uₙ dan Sₙ di luar kepala"],
+  ["Barisan & deret geometri (bakteri, bunga)","Fisika: hukum Newton & gaya gesek","Listening: pengumuman, angka & waktu","15 soal barisan, akurasi ≥ 80%"],
+  ["Bentuk aljabar & sifat distributif","Biologi: ekologi — rantai & jaring makanan","Report text","20 soal operasi aljabar < 25 menit"],
+  ["Faktorisasi ax² + bx + c & a² − b²","Biologi: simbiosis & pencemaran lingkungan","Descriptive text","Faktorkan 15 bentuk dengan benar"],
+  ["Review aljabar & barisan","Kimia: asam, basa, garam & indikator","Bandingkan report vs descriptive","Nilai review ≥ 75%"],
+  ["TRYOUT 1 — Matematika (90 menit, mode tryout)","Evaluasi: catat topik dengan salah terbanyak","Evaluasi","Nilai awal tercatat; daftar 3 topik terlemah","mtk"],
+  /* Minggu 3 */
+  ["PLSV & PtLSV (pecahan, tanda dibalik)","Fisika: tekanan zat padat & hidrostatis, hukum Pascal","Procedure text","15 soal persamaan, akurasi ≥ 85%"],
+  ["SPLDV: eliminasi & substitusi","Fisika: hukum Archimedes","Songs: makna & bahasa kiasan","10 SPLDV < 15 menit"],
+  ["SPLDV soal cerita (umur, harga)","Biologi: struktur & fungsi tumbuhan (xilem, floem, stomata)","Listening intensif: 10 dialog","10 soal cerita tanpa salah"],
+  ["Himpunan & diagram Venn","Biologi: fotosintesis & percobaan Ingenhousz/Sachs","Latihan cepat announcement & invitation","Kuasai rumus n(A ∪ B)"],
+  ["Relasi & fungsi, banyak pemetaan","Kimia: zat aditif, zat adiktif & psikotropika","Personal letter: inference","15 soal fungsi, akurasi ≥ 80%"],
+  ["Review minggu 3","Review IPA minggu 2–3","50 kosakata review","Nilai review ≥ 75%"],
+  ["Latihan topik MTK terlemah dari Tryout 1","TRYOUT 2 — IPA (90 menit)","Evaluasi","Nilai awal IPA tercatat; 3 topik terlemah","ipa"],
+  /* Minggu 4 */
+  ["Persamaan garis lurus & gradien","Fisika: getaran & gelombang","Recount: kosakata & sinonim","15 soal gradien, akurasi ≥ 85%"],
+  ["Garis sejajar & tegak lurus","Fisika: bunyi, gema, sonar","Narrative: latihan 2 teks","Tidak salah tanda negatif"],
+  ["Garis & sudut (sehadap, berseberangan)","Biologi: sistem pencernaan & enzim","Listening: 10 dialog","15 soal sudut, akurasi ≥ 80%"],
+  ["Segitiga & segiempat: luas & keliling","Biologi: sistem peredaran darah","Report text: 2 teks","Rumus luas semua segiempat hafal"],
+  ["Teorema Pythagoras & tripel","Biologi: pernapasan & ekskresi","Descriptive: 2 teks","Hafal 6 tripel Pythagoras"],
+  ["Review geometri dasar","Biologi: sistem pada hewan","Grammar: tenses dasar","Nilai review ≥ 75%"],
+  ["Latihan acak MTK 20 soal","Latihan acak IPA 20 soal","TRYOUT 3 — Bahasa Inggris (90 menit, pakai headset)","Semua mapel sudah punya nilai awal","ing"],
+  /* Minggu 5 */
+  ["Lingkaran: keliling, luas, busur, juring","Fisika: cermin datar, cekung, cembung","Procedure text","15 soal lingkaran, akurasi ≥ 80%"],
+  ["Garis singgung lingkaran","Fisika: lensa & alat optik (mata)","Songs","Rumus GSPL/GSPD hafal"],
+  ["Bangun ruang sisi datar (prisma, limas)","Fisika: listrik statis","Listening: 10 dialog","15 soal BRSD, akurasi ≥ 80%"],
+  ["Bangun ruang sisi lengkung (tabung, kerucut, bola)","Fisika: rangkaian seri-paralel, hukum Ohm","Personal letter & invitation","Bedakan luas & volume tanpa ragu"],
+  ["Kesebangunan & kekongruenan","Fisika: energi & daya listrik, biaya listrik","Recount","10 soal kesebangunan tanpa salah"],
+  ["Review geometri lanjut","Fisika: kemagnetan, induksi & trafo","Vocabulary review","Nilai review ≥ 80%"],
+  ["TRYOUT 4 — Matematika ulang","Evaluasi","Evaluasi","Nilai naik ≥ 10 poin dari Tryout 1","mtk"],
+  /* Minggu 6 */
+  ["Penyajian data (tabel, diagram)","IPBA: rotasi & revolusi bumi","Narrative","Baca diagram tanpa salah"],
+  ["Mean, median, modus; mean gabungan","IPBA: gerhana, bulan, atmosfer","Report text","10 soal statistik tanpa salah"],
+  ["Peluang: ruang sampel dadu & koin","Biologi: pewarisan sifat (monohibrid, dihibrid)","Listening: 10 dialog","Kuasai papan Punnett"],
+  ["Peluang komplemen & frekuensi harapan","Biologi: bioteknologi","Descriptive","15 soal peluang, akurasi ≥ 80%"],
+  ["Latihan soal MTK berbahasa Inggris","Kimia: stoikiometri — konsep mol & Mr","Announcement","Hitung mol dari massa tanpa salah"],
+  ["Latihan soal HOTS campuran","Kimia: hukum kekekalan massa & perbandingan tetap + Biologi: forensik & eksperimen","Songs","Bisa menentukan variabel bebas/terikat/kontrol"],
+  ["Latihan acak MTK 20 soal","TRYOUT 5 — IPA ulang","Evaluasi","IPA ≥ 75%","ipa"],
+  /* Minggu 7 */
+  ["Topik MTK terlemah #1","Kimia: reaksi kimia & penyetaraan","Reading speed: 3 teks dalam 15 menit","Topik terlemah #1 akurasi ≥ 80%"],
+  ["Topik MTK terlemah #2","Kimia: ikatan ion & kovalen","Listening: 10 dialog","Topik terlemah #2 akurasi ≥ 80%"],
+  ["Soal HOTS campuran","Kimia: campuran & pemisahan campuran","Reading: inference & main idea","Kerjakan 2 menit per soal"],
+  ["Soal MTK berbahasa Inggris","Soal IPA berbahasa Inggris","Vocabulary review 100 kata","Tidak ada soal salah karena salah paham bahasa"],
+  ["Topik MTK terlemah #3","Topik IPA terlemah","Reference & synonym","Topik terlemah #3 akurasi ≥ 80%"],
+  ["Review rumus semua bab","Review kimia","Listening: 10 dialog","Rangkuman rumus 1 halaman per mapel"],
+  ["TRYOUT 6 — Simulasi penuh: MTK 07.30, IPA 09.10, B. Inggris 10.50","(istirahat 10 menit antarmapel)","seperti jadwal hari H","Rata-rata 3 mapel ≥ 75%","all"],
+  /* Minggu 8 */
+  ["Analisis Tryout 6: ulangi semua soal yang salah","Analisis Tryout 6","Analisis Tryout 6","Setiap soal salah dipahami pembahasannya"],
+  ["Review rumus cepat MTK","Review rumus Fisika & Kimia","Listening: 10 dialog","Rumus di luar kepala"],
+  ["Latihan acak MTK 20 soal","Latihan acak IPA 20 soal","Latihan acak B. Inggris 20 soal","Akurasi ≥ 85%"],
+  ["TRYOUT 7 — Simulasi penuh kedua","(urutan dan waktu seperti hari H)","","Rata-rata ≥ 85%","all"],
+  ["Review kesalahan Tryout 7","Baca ringkasan materi IPA","Baca ulang kosakata","Catatan ringkas siap"],
+  ["Belajar ringan: baca ringkasan","Cek laptop/HP, charger, headset, koneksi internet","Tidur cukup","Perangkat siap 100%"],
+  ["H-1: istirahat, tidak belajar materi baru","Siapkan kartu peserta, kartu pelajar, seragam, alat tulis","Tidur lebih awal","Siap tempur!"]
+];
+
+</script>
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const KEY='pradita.v1';
+let st={start:null,test:null,chk:{},hist:[]};
+try{const raw=localStorage.getItem(KEY);if(raw)st=Object.assign(st,JSON.parse(raw));}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}};
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=s=>{if(!s)return null;const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c);};
+const today=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate());};
+if(!st.start){st.start=ymd(today());save();}
+const daysBetween=(a,b)=>Math.round((b-a)/864e5);
+const dayNum=()=>Math.min(56,Math.max(1,daysBetween(parse(st.start),today())+1));
+const MAPEL={mtk:'Matematika',ipa:'IPA',ing:'Bahasa Inggris'};
+const fmtD=d=>d.toLocaleDateString('id-ID',{weekday:'short',day:'numeric',month:'short'});
+
+/* ---------- Beranda ---------- */
+function renderHome(){
+  const n=dayNum(),r=RENCANA[n-1],w=Math.ceil(n/7);
+  $('#dayTag').textContent='Hari ke-'+n+' dari 56 · '+MINGGU[w-1].judul.split(' · ')[0];
+  $('#dayTitle').textContent='Misi hari ini — '+fmtD(today());
+  const parts=[['m','Matematika',r[0]],['i','IPA',r[1]],['e','Bahasa Inggris',r[2]]].filter(p=>p[2]);
+  $('#todayTasks').innerHTML=parts.map(p=>{const k='d'+n+p[0],on=!!st.chk[k];
+    return `<li><label><input type="checkbox" data-k="${k}" ${on?'checked':''}><span class="${on?'done':''}"><b>${p[1]}</b>${p[2]}</span></label></li>`}).join('')+
+    RUTIN.map((t,i)=>{const k='d'+n+'r'+i,on=!!st.chk[k];return `<li><label><input type="checkbox" data-k="${k}" ${on?'checked':''}><span class="${on?'done':''}"><b>Rutinitas</b>${t}</span></label></li>`}).join('');
+  $('#todayGoal').textContent=r[3];
+  $('#todayLink').innerHTML=r[4]?`Hari ini hari tryout. <a href="#tryout">Buka menu Tryout →</a>`:'Latihan soal per topik bisa dikerjakan di menu Tryout (mode latihan).';
+  $('#rutin').innerHTML=RUTIN.map(t=>`<li>${t}</li>`).join('');
+  $('#testDate').value=st.test||'';
+  if(st.test){const d=daysBetween(today(),parse(st.test));$('#countdown').textContent=d>0?d+' hari lagi':d===0?'Hari ini!':'Selesai';}
+  else $('#countdown').textContent='— hari';
+  $('#weekGoal').textContent=MINGGU[w-1].target;
+  const done=Object.keys(st.chk).filter(k=>st.chk[k]&&/^d\d+[mie]$/.test(k)).length,tot=RENCANA.reduce((a,r)=>a+[r[0],r[1],r[2]].filter(Boolean).length,0);
+  $('#progressTxt').textContent=`Target mapel selesai: ${done} dari ${tot} (${Math.round(done/tot*100)}%). Program dimulai ${fmtD(parse(st.start))}.`;
+  const h=st.hist.slice(-6).reverse();
+  $('#hist').innerHTML=h.length?h.map(x=>`<div class="bar"><span style="text-align:left">${MAPEL[x.m]} <span class="mut">${x.d}</span></span><div style="background:var(--co2);border-radius:6px"><i style="width:${x.s}%;background:${x.s>=75?'var(--ok)':'var(--co)'}"></i></div><span>${x.s}%</span></div>`).join(''):'<p class="mut small">Belum ada tryout. Mulai dari menu Tryout.</p>';
+  drawPath();
+}
+const svg=$('#pathSvg');
+function drawPath(){
+  const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
+  const x0=24,x1=W-24,y0=H-40,y1=40;
+  const d=`M${x0},${y0} C${x0+(x1-x0)*.35},${y0} ${x0+(x1-x0)*.45},${y1+30} ${x1},${y1}`;
+  const n=dayNum();
+  svg.innerHTML=`<path id="fp" d="${d}" fill="none" stroke="var(--line)" stroke-width="10" stroke-linecap="round"/><path id="fp2" d="${d}" fill="none" stroke="var(--co)" stroke-width="10" stroke-linecap="round"/><g id="wp"></g><g id="pl"></g>`;
+  const p=svg.querySelector('#fp'),L=p.getTotalLength(),f=(n-1)/55;
+  const p2=svg.querySelector('#fp2');p2.setAttribute('stroke-dasharray',`${L*f} ${L}`);
+  let g='';for(let w=0;w<=8;w++){const pt=p.getPointAtLength(L*(w===0?0:Math.min(1,(w*7-1)/55)));const reached=w*7<=n;
+    g+=`<circle cx="${pt.x}" cy="${pt.y}" r="${w===8?9:6}" fill="${w===8?'var(--acc)':reached?'var(--co)':'var(--card)'}" stroke="var(--co)" stroke-width="2"/>`;
+    if(W>420&&w>0&&w<8)g+=`<text x="${pt.x}" y="${pt.y+24}" text-anchor="middle" font-size="12" fill="var(--mut)">M${w}</text>`;}
+  const s=p.getPointAtLength(0),e=p.getPointAtLength(L);
+  g+=`<text x="${s.x}" y="${s.y+26}" font-size="13" fill="var(--mut)">Mulai</text><text x="${e.x}" y="${e.y-16}" text-anchor="end" font-size="13" font-weight="700" fill="var(--acc)">Hari H</text>`;
+  svg.querySelector('#wp').innerHTML=g;
+  const a=p.getPointAtLength(L*f),b=p.getPointAtLength(Math.min(L,L*f+2)),ang=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI;
+  svg.querySelector('#pl').innerHTML=`<g transform="translate(${a.x},${a.y-18}) rotate(${ang})"><path d="M-14,0 L14,-2 L18,0 L14,2 Z M-2,-1 L-8,-12 L-3,-12 L6,-1 Z M-2,1 L-8,12 L-3,12 L6,1 Z M-14,0 L-18,-6 L-15,-6 L-10,-1 Z M-14,0 L-18,6 L-15,6 L-10,1 Z" fill="var(--acc)"/></g>`;
+}
+const ro=new ResizeObserver(drawPath);ro.observe(svg);
+$('#testDate').addEventListener('change',e=>{st.test=e.target.value||null;save();renderHome();});
+document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k)return;st.chk[k]=e.target.checked;save();
+  const s=e.target.nextElementSibling;if(s&&s.tagName==='SPAN')s.classList.toggle('done',e.target.checked);if(/^d\d+[mie]$/.test(k))renderWeeksMeters();});
+
+/* ---------- Target harian ---------- */
+function renderWeeks(){
+  const s=parse(st.start),n=dayNum();$('#startDate').value=st.start;
+  $('#weeks').innerHTML=MINGGU.map((wk,wi)=>{
+    const rows=RENCANA.slice(wi*7,wi*7+7).map((r,j)=>{const dn=wi*7+j+1,dt=new Date(s.getFullYear(),s.getMonth(),s.getDate()+dn-1);
+      const cell=(t,c)=>t?`<label><input type="checkbox" data-k="d${dn}${c}" ${st.chk['d'+dn+c]?'checked':''}><span class="${st.chk['d'+dn+c]?'done':''}">${t}</span></label>`:'';
+      return `<tr class="${dn===n?'today':''} ${r[4]?'to':''}"><td class="d">Hari ${dn}<br><span class="mut small">${fmtD(dt)}</span></td><td>${cell(r[0],'m')}</td><td>${cell(r[1],'i')}</td><td>${cell(r[2],'e')}</td><td>${r[3]}${r[4]?` · <a href="#tryout">Tryout</a>`:''}</td></tr>`}).join('');
+    return `<details class="card week" ${Math.ceil(n/7)===wi+1?'open':''}><summary><div class="wk"><h3>${wk.judul}</h3><p class="small mut">Target minggu ini: ${wk.target}</p></div><div class="meter" data-w="${wi}"><i></i></div></summary>
+      <div class="days"><table class="stack"><thead><tr><th>Hari</th><th>Matematika</th><th>IPA</th><th>Bahasa Inggris</th><th>Target capaian</th></tr></thead><tbody>${rows}</tbody></table></div></details>`}).join('');
+  renderWeeksMeters();
+}
+function renderWeeksMeters(){$$('.meter').forEach(m=>{const wi=+m.dataset.w;let a=0,t=0;for(let dn=wi*7+1;dn<=wi*7+7;dn++){const r=RENCANA[dn-1];['m','i','e'].forEach((c,ix)=>{if(r[ix]){t++;if(st.chk['d'+dn+c])a++;}})}m.firstChild.style.width=(t?a/t*100:0)+'%';m.title=a+'/'+t+' selesai';});}
+$('#startDate').addEventListener('change',e=>{if(e.target.value){st.start=e.target.value;save();renderWeeks();renderHome();}});
+$('#fitBtn').addEventListener('click',()=>{if(!st.test){$('#fitMsg').textContent='Isi tanggal tes dulu di Beranda.';return;}
+  const t=parse(st.test),s=new Date(t.getFullYear(),t.getMonth(),t.getDate()-56);st.start=ymd(s);save();renderWeeks();renderHome();
+  const left=daysBetween(today(),t);$('#fitMsg').textContent=left<56?`Sisa ${left} hari: program digeser sehingga hari ini = Hari ${dayNum()}. Kerjakan hari-hari tryout yang terlewat lebih dulu.`:'Program diatur agar Hari 56 jatuh sehari sebelum tes.';});
+
+/* ---------- Materi ---------- */
+let mCur='mtk';
+function renderMateri(){
+  $('#mTabs').innerHTML=MATERI.map(m=>`<button class="btn" role="tab" aria-selected="${m.id===mCur}" data-m="${m.id}">${m.nama}</button>`).join('');
+  const m=MATERI.find(x=>x.id===mCur),q=$('#q').value.trim().toLowerCase();
+  $('#mSrc').textContent=m.sumber+' · '+m.topik.length+' topik';
+  const list=m.topik.filter(t=>!q||JSON.stringify(t).toLowerCase().includes(q));
+  $('#mList').innerHTML=list.length?list.map((t,i)=>`<details class="card topic" ${q&&i<3?'open':''}><summary>${t.judul}</summary><div class="kv">
+    <div><h4>Konsep kunci</h4><ul>${t.k.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+    ${t.r.length?`<div><h4>Rumus & fakta penting</h4><div class="rumus">${t.r.map(x=>`<div>${x}</div>`).join('')}</div></div>`:''}
+    <div class="trap"><h4>Jebakan & tips</h4>${t.j}</div>
+    <div><h4>${mCur==='ing'?'Kata kunci & latihan':'Istilah bahasa Inggris'}</h4><span class="small">${t.en}</span></div></div></details>`).join(''):'<p class="mut">Topik tidak ditemukan.</p>';
+}
+$('#mTabs').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b){mCur=b.dataset.m;renderMateri();}});
+$('#q').addEventListener('input',renderMateri);
+
+/* ---------- Tryout ---------- */
+$('#pickCards').innerHTML=Object.keys(MAPEL).map(k=>`<div class="card"><h3>${MAPEL[k]}</h3><p class="mut small">${SOAL[k].length} soal · ${k==='ing'?'10 listening + 30 reading':SOAL[k].filter(x=>x.en).length+' soal berbahasa Inggris'}</p><button class="btn pri" data-start="${k}" type="button">Mulai</button></div>`).join('');
+let T=null,tick=null;
+$('#pickCards').addEventListener('click',e=>{const b=e.target.closest('[data-start]');if(b)startTO(b.dataset.start);});
+function startTO(k){
+  const mode=document.querySelector('input[name=mode]:checked').value;let qs=SOAL[k].map((x,i)=>i);
+  if($('#acak').checked){qs.sort(()=>Math.random()-.5);qs=qs.slice(0,20);qs.sort((a,b)=>a-b);}
+  T={k,mode,qs,ans:qs.map(()=>null),rag:qs.map(()=>false),cur:0,end:Date.now()+(qs.length===40?90:45)*60000};
+  $('#tPick').classList.add('hide');$('#tRes').classList.add('hide');$('#tRun').classList.remove('hide');
+  clearInterval(tick);if(mode==='to')tick=setInterval(updTimer,1000);renderQ();window.scrollTo(0,0);
+}
+function updTimer(){const el=$('#timer');if(!T||!el)return;const ms=T.end-Date.now();if(ms<=0){clearInterval(tick);finish(true);return;}
+  const m=Math.floor(ms/60000),s=Math.floor(ms%60000/1000);el.textContent=pad(m)+':'+pad(s);el.classList.toggle('low',ms<5*60000);}
+function renderQ(){
+  const q=SOAL[T.k][T.qs[T.cur]],i=T.cur,a=T.ans[i],lat=T.mode==='lat',L='ABCDE';
+  const showAns=lat&&a!==null;
+  const passage=q.g?`<div class="passage"><b>${TEKS[q.g].judul}</b>${TEKS[q.g].isi}</div>`:'';
+  const listen=q.s?`<div class="listen"><button class="btn acc" id="play" type="button">▶ Putar audio</button><button class="btn" id="trs" type="button">Tampilkan transkrip</button><span class="small mut">Pakai headset. Audio dibacakan suara bahasa Inggris dari perangkat.</span></div><div class="passage hide" id="trsBox">${q.s.map(l=>`<div>${l}</div>`).join('')}</div>`:'';
+  $('#tRun').innerHTML=`<div class="cbar"><div><h2 style="font-size:30px">${MAPEL[T.k]}</h2><span class="small mut">${lat?'Mode latihan':'Mode tryout'} · ${T.ans.filter(x=>x!==null).length}/${T.qs.length} terjawab</span></div>
+    ${lat?'':`<div class="timer" id="timer" aria-live="off">--:--</div>`}<button class="btn pri" id="sub" type="button">${lat?'Selesai & lihat skor':'Kumpulkan'}</button></div>
+  <div class="cbt"><div class="card">
+    <div class="qtopic">Soal ${i+1} dari ${T.qs.length} · ${q.t}</div>${passage}${listen}
+    <div class="qtxt">${q.q}</div>
+    <div id="choices">${q.o.map((o,j)=>{let c=a===j?'sel':'';if(showAns){if(j===q.a)c='right';else if(a===j)c='wrong';}
+      return `<button class="choice ${c}" data-c="${j}" type="button" ${showAns?'disabled':''}><b>${L[j]}</b><span>${o}</span></button>`}).join('')}</div>
+    ${lat?'':`<div class="sure"><label><input type="radio" name="yr" value="y" ${!T.rag[i]?'checked':''}> Saya Yakin</label><label><input type="radio" name="yr" value="r" ${T.rag[i]?'checked':''}> Saya Ragu</label></div>`}
+    ${showAns?`<div class="expl"><b>${a===q.a?'Benar.':'Belum tepat. Jawaban: '+L[q.a]+'.'}</b> ${q.p}</div>`:''}
+    <div style="display:flex;justify-content:space-between;gap:10px;margin-top:14px"><button class="btn" id="prev" type="button" ${i===0?'disabled':''}>← Sebelumnya</button><button class="btn pri" id="next" type="button" ${i===T.qs.length-1?'disabled':''}>Berikutnya →</button></div>
+  </div><aside class="card"><h3 style="font-size:20px">Nomor soal</h3>
+    <div class="legend"><span><i style="background:var(--co)"></i>Yakin</span><span><i style="background:var(--rg)"></i>Ragu</span><span><i style="border:1.5px solid var(--line)"></i>Kosong</span></div>
+    <div class="navq">${T.qs.map((_,j)=>`<button type="button" data-n="${j}" class="${T.ans[j]!==null?(T.rag[j]?'rag':'ans'):''} ${j===i?'cur':''}">${j+1}</button>`).join('')}</div>
+    <button class="btn" id="quit" type="button" style="margin-top:14px;width:100%">Batalkan tryout</button></aside></div>`;
+  if(!lat)updTimer();
+}
+$('#tRun').addEventListener('click',e=>{
+  if(!T)return;const t=e.target;
+  const c=t.closest('[data-c]');if(c&&!c.disabled){T.ans[T.cur]=+c.dataset.c;renderQ();return;}
+  const n=t.closest('[data-n]');if(n){T.cur=+n.dataset.n;stopSpeak();renderQ();return;}
+  if(t.id==='prev'&&T.cur>0){T.cur--;stopSpeak();renderQ();}
+  if(t.id==='next'&&T.cur<T.qs.length-1){T.cur++;stopSpeak();renderQ();}
+  if(t.id==='trs')$('#trsBox').classList.toggle('hide');
+  if(t.id==='play')speak(SOAL[T.k][T.qs[T.cur]]);
+  if(t.id==='sub'){const kos=T.ans.filter(x=>x===null).length,rg=T.rag.filter((r,j)=>r&&T.ans[j]!==null).length;
+    ask('Kumpulkan jawaban?',`${kos} soal masih kosong dan ${rg} soal ditandai ragu. Jawaban tidak bisa diubah setelah dikumpulkan.`,()=>finish(false));}
+  if(t.id==='quit')ask('Batalkan tryout?','Jawaban yang sudah diisi akan hilang.',()=>{clearInterval(tick);stopSpeak();T=null;showPick();},'Ya, batalkan');
+});
+$('#tRun').addEventListener('change',e=>{if(e.target.name==='yr'){T.rag[T.cur]=e.target.value==='r';const b=document.querySelector(`[data-n="${T.cur}"]`);if(b&&T.ans[T.cur]!==null){b.classList.toggle('rag',T.rag[T.cur]);b.classList.toggle('ans',!T.rag[T.cur]);}}});
+function speak(q){
+  if(!('speechSynthesis' in window)){$('#trsBox').classList.remove('hide');return;}
+  try{stopSpeak();const vs=speechSynthesis.getVoices().filter(v=>/^en(-|_)(US|GB)/i.test(v.lang));
+    const lines=[...q.s.map(l=>l.replace(/^(Man|Woman|Announcer):\s*/,'')),'Question: '+q.q];
+    q.s.concat(['']).forEach((l,ix)=>{const u=new SpeechSynthesisUtterance(lines[ix]);u.lang='en-US';u.rate=.92;
+      const man=/^Man/.test(l);if(vs.length)u.voice=vs[man&&vs.length>1?1:0];u.pitch=man?.8:1.15;speechSynthesis.speak(u);});
+  }catch(err){$('#trsBox').classList.remove('hide');}
+}
+function stopSpeak(){try{if('speechSynthesis' in window)speechSynthesis.cancel();}catch(e){}}
+let dlgCb=null;
+function ask(t,p,cb,yes){$('#dlgT').textContent=t;$('#dlgP').textContent=p;$('#dlgYes').textContent=yes||'Kumpulkan';dlgCb=cb;$('#dlg').classList.remove('hide');$('#dlgYes').focus();}
+$('#dlgNo').addEventListener('click',()=>$('#dlg').classList.add('hide'));
+$('#dlgYes').addEventListener('click',()=>{$('#dlg').classList.add('hide');if(dlgCb)dlgCb();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#dlg').classList.add('hide');});
+function finish(auto){
+  clearInterval(tick);stopSpeak();const L='ABCDE',arr=T.qs.map(i=>SOAL[T.k][i]);
+  const benar=arr.filter((q,j)=>T.ans[j]===q.a).length,s=Math.round(benar/arr.length*100);
+  st.hist.push({m:T.k,s,d:fmtD(today())});save();
+  const by={};arr.forEach((q,j)=>{const k=q.t;by[k]=by[k]||[0,0];by[k][1]++;if(T.ans[j]===q.a)by[k][0]++;});
+  const weak=Object.entries(by).filter(([k,v])=>v[0]<v[1]).sort((a,b)=>a[1][0]/a[1][1]-b[1][0]/b[1][1]);
+  $('#tRun').classList.add('hide');const R=$('#tRes');R.classList.remove('hide');
+  R.innerHTML=`<div class="card"><div class="score"><div class="big">${s}%</div><div><h2 style="font-size:30px">${MAPEL[T.k]} — ${benar} benar dari ${arr.length}</h2>
+    <p class="mut">${auto?'Waktu habis, jawaban otomatis dikumpulkan. ':''}${s>=85?'Luar biasa, pertahankan!':s>=75?'Sudah di atas target latihan 75%. Kejar 85%.':s>=60?'Lumayan. Pelajari ulang topik di bawah lalu ulangi minggu depan.':'Fondasi perlu diperkuat. Baca materi topik di bawah sebelum mencoba lagi.'}</p></div></div>
+    ${weak.length?`<h3 style="margin-top:14px">Topik yang perlu diulang</h3><div class="bars" style="margin-top:8px">${weak.slice(0,8).map(([k,v])=>`<div class="bar"><span style="text-align:left">${k}</span><div style="background:var(--co2);border-radius:6px"><i style="width:${v[0]/v[1]*100}%"></i></div><span>${v[0]}/${v[1]}</span></div>`).join('')}</div>`:''}
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><button class="btn pri" id="again" type="button">Pilih tryout lain</button><label style="display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer"><input type="checkbox" id="onlyW" style="width:20px;height:20px"> Tampilkan yang salah saja</label></div></div>
+    <div class="card review" id="rev"></div>`;
+  const draw=()=>{const ow=$('#onlyW').checked;$('#rev').innerHTML='<h3>Pembahasan</h3>'+arr.map((q,j)=>{const a=T.ans[j],ok=a===q.a;if(ow&&ok)return'';
+    return `<div class="ritem"><div class="small mut">Soal ${j+1} · ${q.t}</div>${q.g?`<div class="small mut">(${TEKS[q.g].judul})</div>`:''}${q.s?`<div class="passage small">${q.s.join('<br>')}</div>`:''}<div>${q.q}</div>
+      <div class="mark" style="color:${ok?'var(--ok)':'var(--acc)'}">${ok?'✓ Benar':'✗ '+(a===null?'Kosong':'Jawabanmu '+L[a]+'. '+q.o[a])} · Kunci ${L[q.a]}. ${q.o[q.a]}</div><div class="expl">${q.p}</div></div>`}).join('');};
+  draw();$('#onlyW').addEventListener('change',draw);$('#again').addEventListener('click',()=>{T=null;showPick();});window.scrollTo(0,0);
+}
+function showPick(){$('#tRun').classList.add('hide');$('#tRes').classList.add('hide');$('#tPick').classList.remove('hide');}
+
+/* ---------- Routing ---------- */
+const views=['beranda','target','materi','tryout'];
+function route(){const h=location.hash.slice(1),v=views.includes(h)?h:'beranda';
+  views.forEach(x=>$('#v-'+x).classList.toggle('hide',x!==v));
+  $$('#nav a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+  if(v==='beranda')renderHome();if(v==='target')renderWeeks();if(v==='materi')renderMateri();}
+window.addEventListener('hashchange',route);
+renderMateri();route();
+}
+</script>
+</body>
+</html>
